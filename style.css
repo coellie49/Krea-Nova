@@ -1920,6 +1920,15 @@ select.champ-recherche {
   justify-content: center;
   align-items: center;
   border: 1px solid var(--rose-principal);
+  background: var(--invisible);
+}
+.nb-etape1 {
+  display: flex;
+  width: 1.625rem;
+  height: 1.625rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--rose-principal);
   background: var(--rose-principal);
 }
 
