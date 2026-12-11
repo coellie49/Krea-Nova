@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- ########################################################### -->
+<!-- PAGE : Recap.html
+     Réservation étapes 2 et 3 : récapitulatif + paiement
+     Styles : style.css sections 17, 18 et 20 -->
+<!-- ########################################################### -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kréa Nova</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="commande">
+    <!-- =============================== -->
+    <!-- COLONNE GAUCHE : visuel (logo + photo + titre) -->
+    <!-- =============================== -->
+    <div class="visuel">
+      <img class="commande-logo" src="img/logo.png" alt="logo" />
+      <div id="photo-commande">
+        <img src="img/céramique.png" alt="ceramique" />
+      </div>
+      <h1 class="titre-commandes"></h1>
+    </div>
+
+    <!-- =============================== -->
+    <!-- COLONNE DROITE : récapitulatif et paiement -->
+    <!-- =============================== -->
+    <div class="formulaire">
+      <!-- Flèche retour -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="none"
+        onclick="history.back()"
+      >
+        <g clip-path="url(#clip0_110_584)">
+          <path
+            d="M35.25 18C35.25 27.5269 27.5269 35.25 18 35.25C8.47309 35.25 0.75 27.5269 0.75 18C0.75 8.47309 8.47309 0.75 18 0.75C27.5269 0.75 35.25 8.47309 35.25 18Z"
+            stroke-width="1.5"
+            stroke="#0E3427"
+          />
+          <path
+            d="M21 11L14 18L21 25"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#0E3427"
+          />
+        </g>
+        <defs>
+          <clipPath id="clip0_110_584">
+            <rect width="36" height="36" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- Frise des étapes : 1 Date & infos / 2 Récap / 3 Paiement -->
+      <div class="frise-etapes">
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">1</p>
+          </div>
+          <p class="type-etapes">Date & infos</p>
+        </div>
+        <div class="trait"></div>
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">2</p>
+          </div>
+          <p class="type-etapes">Récap</p>
+        </div>
+        <div class="trait"></div>
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">3</p>
+          </div>
+          <p class="type-etapes">Paiement</p>
+        </div>
+      </div>
+      <h2 class="titre-form">paiement en ligne</h2>
+      <p id="paiement-info">
+        Paiement sécurisé. Annulation gratuite jusqu'à 2 jours avant l'atelier.
+        Passé ce délai, 30 % du prix sera retenu.
+      </p>
+      <form action="#" method="post">
+        <div id="mode-de-paiement">
+          <button type="button" class="btn-1">Carte</button>
+          <button type="button" class="btn-1">PayPal</button>
+          <button type="button" class="btn-2">Apple Pay</button>
+        </div>
+        <div class="mise-en-page">
+          <label for="nom" class="nom-carte">Nom sur la carte</label>
+          <input type="text" name="nom" class="input-carte" />
+        </div>
+        <div class="mise-en-page">
+          <label for="num" class="nom-carte">Numéro de carte</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            name="num"
+            class="input-carte"
+          />
+        </div>
+        <div id="infos-carte">
+          <div class="info-carte">
+            <label for="exp" class="nom-carte">Expiration</label>
+            <input type="date" name="exp" class="input-carte" />
+          </div>
+          <div class="info-carte">
+            <label for="crypto" class="nom-carte">Cryptogramme</label>
+            <input
+              type="text"
+              inputmode="numeric"
+              name="crypto"
+              class="input-carte"
+            />
+          </div>
+        </div>
+        <div id="fiche-prix">
+          <div class="recap-prix">
+            <p id="recap-atelier">Atelier céramique, 2 personnes</p>
+            <p id="prix-atelier">140 €</p>
+          </div>
+          <div class="prix-total">
+            <p id="txt-prix">Total à payer</p>
+            <p id="total-prix">140 €</p>
+          </div>
+        </div>
+      </form>
+
+      <!-- Bouton de validation -->
+      <button id="recap-btn">Payer 140 €</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

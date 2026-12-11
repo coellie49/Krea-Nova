@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- ########################################################### -->
+<!-- PAGE : contact.html
+     Page contact
+     Styles : style.css section 23 -->
+<!-- ########################################################### -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kréa nova</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- =============================== -->
+    <!-- HEADER (commun à toutes les pages) : logo + menu + langue/compte -->
+    <!-- =============================== -->
+    <header>
+      <img id="logo" src="img/logo.png" alt="logo" />
+
+      <!-- Menu principal -->
+      <nav>
+        <ul id="nav">
+          <li><a href="index.html">Accueil</a></li>
+          <li id="Ateliers">
+            <a href="atelier.html">Ateliers</a>
+            <!-- Sous-menu déroulant « Ateliers » (3 colonnes + bloc offrir) -->
+            <ul class="sousNav">
+              <li>
+                <ul class="section">
+                  <li class="Nom-Section">Poterie</li>
+                  <li>
+                    <a class="sous-section" href="fiche_poterie.html"
+                      >initiation poterie</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_ceramique.html"
+                      >céramique</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_mosaique.html"
+                      >Mosaique</a
+                    >
+                  </li>
+                </ul>
+                <ul class="section">
+                  <li class="Nom-Section">Peinture</li>
+                  <li>
+                    <a class="sous-section" href="fiche_peinture.html"
+                      >peinture</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_dessin.html">dessin</a>
+                  </li>
+                </ul>
+                <ul class="section">
+                  <li class="Nom-Section">Tricot</li>
+                  <li>
+                    <a class="sous-section" href="fiche_tricot.html">Tricot</a>
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_crochet.html"
+                      >Crochet</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_couture.html"
+                      >Couture</a
+                    >
+                  </li>
+                </ul>
+                <!-- Bloc « offrir un atelier » dans le sous-menu -->
+                <div id="offre">
+                  <div id="fondImg">
+                    <img
+                      id="img-Menu"
+                      src="img/Cadeau2.png"
+                      alt="je sais pas"
+                    />
+                  </div>
+                  <button
+                    id="btn-offre"
+                    onclick="window.location.href = 'reservation.html'"
+                  >
+                    offrir un atelier
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li><a href="cartecadeau.html">Cartes Cadeaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Boutons à droite : langue FR/EN + icône compte -->
+      <div id="nav_picto">
+        <button id="langue">FR/EN</button>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          onclick="window.location.href = 'compte.html'"
+        >
+          <path
+            d="M13.3333 6.66667C13.3333 8.50761 11.8409 10 9.99996 10C8.15901 10 6.66663 8.50761 6.66663 6.66667C6.66663 4.82572 8.15901 3.33333 9.99996 3.33333C11.8409 3.33333 13.3333 4.82572 13.3333 6.66667Z"
+            stroke-width="1.33333"
+            stroke="#FFE3BD"
+          />
+          <path
+            d="M3.33337 17.5C4.58337 14.1667 7.08337 12.5 10 12.5C12.9167 12.5 15.4167 14.1667 16.6667 17.5"
+            stroke-width="1.33333"
+            stroke="#FFE3BD"
+          />
+        </svg>
+      </div>
+    </header>
+    <!-- =============================== -->
+    <!-- HERO CONTACT (titre + baseline) -->
+    <!-- =============================== -->
+    <div id="contact-hero">
+      <h1 id="titre-contact-hero">
+        NOUS <br />
+        <span class="titre-rose"> CONTACTER </span>
+      </h1>
+      <p id="baseline-contact">
+        Une question, un atelier pour un groupe ou une idée cadeau?
+        Écrivez-nous.
+      </p>
+    </div>
+    <!-- =============================== -->
+    <!-- COORDONNÉES (gauche) + FORMULAIRE (droite) -->
+    <!-- =============================== -->
+    <div class="contact-mode">
+      <!-- Bloc coordonnées : adresse, téléphone, e-mail, horaires -->
+      <div id="mode-contact">
+        <h3 class="titre-contact">Nos coordonnées</h3>
+        <p class="mode">
+          <span class="gras">Adresse : </span>12 rue des Arches, 49100 Angers
+        </p>
+        <p class="mode"><span class="gras">Téléphone :</span> 02 41 00 00 00</p>
+        <p class="mode">
+          <span class="gras">E-mail : </span>kreanova@gmail.com
+        </p>
+        <p class="mode">
+          <span class="gras">Horaires :</span> Du mercredi au dimanche, de 10 h
+          à 19 h
+        </p>
+      </div>
+
+      <!-- Bloc formulaire d'écriture -->
+      <div id="contact-site">
+        <h3 class="titre-contact">Écrivez-nous</h3>
+        <p id="contact-excplication">
+          Choisissez un montant ou un atelier précis puis envoyé la carte par
+          e-mail pour faire plaisir a un proche.
+        </p>
+        <!-- Formulaire : nom/prénom, e-mail, objet, message -->
+        <form action="#" method="post">
+          <div id="nom-email">
+            <div id="nom-prenom">
+              <label for="nom/prénom" class="cat-contact">Nom et prénom</label>
+              <input type="text" class="input-contact1" name="nom/prénom" />
+            </div>
+            <div id="email-contact">
+              <label for="E-mail" class="cat-contact">E-mail</label>
+              <input class="input-contact1" type="email" />
+            </div>
+          </div>
+          <label for="objet" class="cat-contact">Objet</label>
+          <input type="text" class="input-contact" />
+          <label for="message">message</label>
+          <textarea name="message" class="input-contact"></textarea>
+          <button id="btn-contact">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+    <!-- =============================== -->
+    <!-- FOOTER (commun à toutes les pages) -->
+    <!-- =============================== -->
+    <footer>
+      <div id="footer1">
+        <img src="img/logo.png" alt="logo" id="logo" />
+        <ul>
+          <li class="titre-footer">Découvrir</li>
+          <li class="prop-footer">Tous les ateliers</li>
+          <li class="prop-footer">Cartes cadeaux</li>
+        </ul>
+        <ul>
+          <li class="titre-footer">Aide</li>
+          <li class="prop-footer">FAQ</li>
+          <li class="prop-footer">Contact</li>
+        </ul>
+        <ul>
+          <li class="titre-footer">Légal</li>
+          <li class="prop-footer">CGV</li>
+          <li class="prop-footer">Mentions légales</li>
+          <li class="prop-footer">Confidentialité</li>
+        </ul>
+        <ul>
+          <li class="titre-footer">Nous trouver</li>
+          <li class="prop-footer">12 rue des Arches, 49100 Angers</li>
+          <li class="prop-footer">bonjour@atelier-exemple.fr</li>
+          <li class="prop-footer">Instagram, TikTok, YouTube</li>
+        </ul>
+      </div>
+
+      <!-- Ligne de copyright -->
+      <div id="footer2">
+        <p id="copyright">
+          © 2026 Kréa Nova – site fictif réalisé dans le cadre d'un projet
+          étudiant
+        </p>
+      </div>
+    </footer>
+    <script src="burger.js"></script>
+    <script src="i18n.js"></script>
+  </body>
+</html>

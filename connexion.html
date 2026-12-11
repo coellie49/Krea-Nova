@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- ########################################################### -->
+<!-- PAGE : Recap.html
+     Réservation étapes 2 et 3 : récapitulatif + paiement
+     Styles : style.css sections 17, 18 et 20 -->
+<!-- ########################################################### -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kréa Nova</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="commande">
+    <!-- =============================== -->
+    <!-- COLONNE GAUCHE : visuel (logo + photo + titre) -->
+    <!-- =============================== -->
+    <div class="visuel">
+      <img class="commande-logo" src="img/logo.png" alt="logo" />
+      <div id="photo-commande">
+        <img src="img/céramique.png" alt="ceramique" />
+      </div>
+      <h1 class="titre-commandes"></h1>
+    </div>
+    <form class="formulaire" id="form-connexion" novalidate>
+      <div id="choix-connexion">
+        <button type="button" class="choix-actif" data-mode="connexion">
+          Se connecter
+        </button>
+        <button type="button" class="choix-non-actif" data-mode="creation">
+          Créer un compte
+        </button>
+      </div>
+
+      <!-- Visible seulement en création de compte -->
+      <div class="mise-en-page champ-creation" hidden>
+        <label for="prenom">Prénom</label>
+        <input
+          type="text"
+          id="prenom"
+          name="prenom"
+          class="input-carte"
+          autocomplete="given-name"
+        />
+      </div>
+
+      <div class="mise-en-page">
+        <label for="e-mail">E-MAIL</label>
+        <input
+          type="email"
+          id="e-mail"
+          name="e-mail"
+          class="input-carte"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="mise-en-page">
+        <label for="mdp">Mot de passe</label>
+        <input
+          type="password"
+          id="mdp"
+          name="mdp"
+          class="input-carte"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <!-- Visible seulement en création de compte -->
+      <div class="mise-en-page champ-creation" hidden>
+        <label for="mdp2">Confirmer le mot de passe</label>
+        <input
+          type="password"
+          id="mdp2"
+          name="mdp2"
+          class="input-carte"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <a href="#" id="mdp-oublie">Mot de passe oublié ?</a>
+
+      <p id="message-connexion" role="alert" hidden></p>
+
+      <button type="submit" id="btn-se-connecter">Se connecter</button>
+
+      <div id="centrage">
+        <p id="ou">ou</p>
+      </div>
+      <button
+        type="button"
+        id="google"
+        onclick="window.location.href = 'paiement.html'"
+      >
+        Continuer avec Google
+      </button>
+      <button
+        type="button"
+        id="Apple"
+        onclick="window.location.href = 'paiement.html'"
+      >
+        Continuer avec Apple
+      </button>
+    </form>
+    <script src="script.js"></script>
+  </body>
+</html>

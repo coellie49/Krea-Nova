@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- ########################################################### -->
+<!-- PAGE : reservation.html
+     Réservation étape 1/3 : date, heure, participants, coordonnées
+     Styles : style.css sections 17, 18 et 19 -->
+<!-- ########################################################### -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kréa Nova</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="commande">
+    <!-- =============================== -->
+    <!-- COLONNE GAUCHE : visuel (logo + photo + titre) -->
+    <!-- =============================== -->
+    <div class="visuel">
+      <img class="commande-logo" src="img/logo.png" alt="logo" />
+      <div class="photo-commande">
+        <img src="img/céramique.png" alt="ceramique" />
+      </div>
+      <h1 class="titre-commandes"></h1>
+    </div>
+
+    <!-- =============================== -->
+    <!-- COLONNE DROITE : formulaire de réservation -->
+    <!-- =============================== -->
+    <div class="formulaire">
+      <!-- Flèche retour -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="none"
+        onclick="history.back()"
+      >
+        <g clip-path="url(#clip0_110_584)">
+          <path
+            d="M35.25 18C35.25 27.5269 27.5269 35.25 18 35.25C8.47309 35.25 0.75 27.5269 0.75 18C0.75 8.47309 8.47309 0.75 18 0.75C27.5269 0.75 35.25 8.47309 35.25 18Z"
+            stroke-width="1.5"
+            stroke="#0E3427"
+          />
+          <path
+            d="M21 11L14 18L21 25"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#0E3427"
+          />
+        </g>
+        <defs>
+          <clipPath id="clip0_110_584">
+            <rect width="36" height="36" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- Frise des étapes : 1 Date & infos / 2 Récap / 3 Paiement -->
+      <div class="frise-etapes">
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">1</p>
+          </div>
+          <p class="type-etapes">Date & infos</p>
+        </div>
+        <div class="trait"></div>
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">2</p>
+          </div>
+          <p class="type-etapes">Récap</p>
+        </div>
+        <div class="trait"></div>
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">3</p>
+          </div>
+          <p class="type-etapes">Paiement</p>
+        </div>
+      </div>
+      <!-- ÉTAPE 1a : choix de la date -->
+      <h3 class="form-cat">Date</h3>
+      <!-- Jours (jour2 = jour sélectionné) -->
+      <div id="calendrier"></div>
+
+      <!-- ÉTAPE 1b : choix de l'heure -->
+      <h3 class="form-cat">Heure</h3>
+      <!-- Créneaux (creneau2 = créneau sélectionné) -->
+      <div id="creneaux"></div>
+      <!-- ÉTAPE 1c : nombre de participants -->
+      <h3 class="form-cat">Participants</h3>
+      <!-- Compteur - / + -->
+      <div id="compteurs-participants">
+        <button class="modif">-</button>
+        <p id="nbpersonnes">2 participants</p>
+        <button class="modif">+</button>
+      </div>
+
+      <!-- ÉTAPE 1d : coordonnées (nom, téléphone, e-mail) -->
+      <div id="nom-tel">
+        <div class="nom-tel">
+          <label for="nom">Nom</label><br />
+          <input type="text" id="nom" name="nom" />
+        </div>
+        <div>
+          <label for="tel">Téléphone</label> <br />
+          <input type="tel" id="tel" name="tel" />
+        </div>
+      </div>
+      <label for="e-mail">E-MAIL</label>
+      <input type="email" name="e-mail" id="e-mail" />
+      <!-- Bouton de validation -->
+      <p id="erreur-reservation" class="message-form" role="alert" hidden></p>
+      <button id="reservation-btn">Réserver</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- ########################################################### -->
+<!-- PAGE : fiche_ceramique.html
+     Fiche détaillée de l'atelier céramique
+     Styles : style.css sections 13 à 16 -->
+<!-- ########################################################### -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kréa Nova</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- =============================== -->
+    <!-- HEADER (commun à toutes les pages) : logo + menu + langue/compte -->
+    <!-- =============================== -->
+    <header>
+      <img id="logo" src="img/logo.png" alt="logo" />
+
+      <!-- Menu principal -->
+      <nav>
+        <ul id="nav">
+          <li><a href="index.html">Accueil</a></li>
+          <li id="Ateliers">
+            <a href="atelier.html">Ateliers</a>
+            <!-- Sous-menu déroulant « Ateliers » (3 colonnes + bloc offrir) -->
+            <ul class="sousNav">
+              <li>
+                <ul class="section">
+                  <li class="Nom-Section">Poterie</li>
+                  <li>
+                    <a class="sous-section" href="fiche_poterie.html"
+                      >initiation poterie</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_ceramique.html"
+                      >céramique</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_mosaique.html"
+                      >Mosaique</a
+                    >
+                  </li>
+                </ul>
+                <ul class="section">
+                  <li class="Nom-Section">Peinture</li>
+                  <li>
+                    <a class="sous-section" href="fiche_peinture.html"
+                      >peinture</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_dessin.html">dessin</a>
+                  </li>
+                </ul>
+                <ul class="section">
+                  <li class="Nom-Section">Tricot</li>
+                  <li>
+                    <a class="sous-section" href="fiche_tricot.html">Tricot</a>
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_crochet.html"
+                      >Crochet</a
+                    >
+                  </li>
+                  <li>
+                    <a class="sous-section" href="fiche_couture.html"
+                      >Couture</a
+                    >
+                  </li>
+                </ul>
+                <!-- Bloc « offrir un atelier » dans le sous-menu -->
+                <div id="offre">
+                  <div id="fondImg">
+                    <img
+                      id="img-Menu"
+                      src="img/Cadeau2.png"
+                      alt="je sais pas"
+                    />
+                  </div>
+                  <button
+                    id="btn-offre"
+                    onclick="window.location.href = 'reservation.html'"
+                  >
+                    offrir un atelier
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </li>
+          <li><a href="cartecadeau.html">Cartes Cadeaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Boutons à droite : langue FR/EN + icône compte -->
+      <div id="nav_picto">
+        <button id="langue">FR/EN</button>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          onclick="window.location.href = 'compte.html'"
+        >
+          <path
+            d="M13.3333 6.66667C13.3333 8.50761 11.8409 10 9.99996 10C8.15901 10 6.66663 8.50761 6.66663 6.66667C6.66663 4.82572 8.15901 3.33333 9.99996 3.33333C11.8409 3.33333 13.3333 4.82572 13.3333 6.66667Z"
+            stroke-width="1.33333"
+            stroke="#FFE3BD"
+          />
+          <path
+            d="M3.33337 17.5C4.58337 14.1667 7.08337 12.5 10 12.5C12.9167 12.5 15.4167 14.1667 16.6667 17.5"
+            stroke-width="1.33333"
+            stroke="#FFE3BD"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <!-- =============================== -->
+    <!-- EN-TÊTE DE LA FICHE : titre, note, boutons + 3 photos -->
+    <!-- =============================== -->
+    <div class="en-tête">
+      <div class="en-tête-texte">
+        <h1 class="en-tête-titre">
+          ATELIER <br />
+          <span class="titre-rose"> POTERIE </span>
+        </h1>
+        <p class="en-tête-atelier">
+          Deux heures pour découvrir le tour et le <br />
+          modelage, et façonner votre premier bol.
+        </p>
+        <p class="en-tête-note">★ 4,8 (41 avis)</p>
+        <ul class="en-tête-tags">
+          <li>2 heures</li>
+          <li>Débutants bienvenus</li>
+          <li>Matériaux fournis</li>
+          <li>Boisson offerte</li>
+        </ul>
+        <!-- Boutons « Réserver » et « Favori » -->
+        <div class="en-tête-action">
+          <p class="en-tête-prix"><span>Tarif par personne</span><strong>40€</strong></p>
+          <button
+            class="en-tête-reservation"
+            onclick="window.location.href = 'reservation.html?atelier=poterie'"
+          >
+            Réserver un créneau
+          </button>
+          <button class="en-tête-fav">♡ Favori</button>
+        </div>
+      </div>
+      <!-- 3 cadres photo (même id répété 3 fois) -->
+      <div id="en-tête-photo">
+        <div class="en-tête-fondImg">
+          <img class="img-fiche" src="img/céramique.png" alt="image" />
+        </div>
+        <div id="en-tête-photo2">
+          <div class="en-tête-fondImg2">
+            <img class="img-fiche2" src="img/ceramique2.png" alt="image" />
+          </div>
+          <div class="en-tête-fondImg2">
+            <img class="img-fiche2" src="img/ceramique3.png" alt="image" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============================== -->
+    <!-- DÉROULÉ DE L'ATELIER (4 étapes) -->
+    <!-- =============================== -->
+    <div class="deroulé">
+      <h2 class="titre-deroulé">LE DEROULE DE L’ATELIER</h2>
+      <div class="frise">
+        <ul>
+          <li class="titre-frise">✦ Accueil et tablier</li>
+          <li class="info-frise">
+            Enfilez un tablier, on vous présente la terre et les outils.
+          </li>
+        </ul>
+        <ul>
+          <li class="titre-frise">✦ Premiers gestes</li>
+          <li class="info-frise">
+            Votre intervenant vous montre comment centrer la terre et monter une
+            forme.
+          </li>
+        </ul>
+        <ul>
+          <li class="titre-frise">✦ Votre bol au tour</li>
+          <li class="info-frise">
+            Façonnez votre bol sur le tour, guidé pas à pas, sans pression.
+          </li>
+        </ul>
+        <ul>
+          <li class="titre-frise">✦ Cuisson et récupération</li>
+          <li class="info-frise">
+            Nous cuisons votre bol : vous le récupérez au studio une semaine
+            plus tard.
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- =============================== -->
+    <!-- CARTE RÉSERVATION : prix/infos (gauche) + paiement (droite, rose) -->
+    <!-- =============================== -->
+    <div class="carte-reservation">
+      <!-- Gauche : prix, durée, matériel, niveau -->
+      <div class="prix-details">
+        <div class="prix-personne">
+          <p class="prix-reservation">40€</p>
+          <p class="reservation-personne">par personne</p>
+        </div>
+        <p class="reservation-info">Durée : 2 heures</p>
+        <p class="reservation-info">Sur place : tablier et boisson offerte</p>
+        <p class="reservation-info">
+          Matériaux : terre, outils et tour fournis
+        </p>
+        <p class="reservation-info">Niveau : débutants bienvenus</p>
+      </div>
+      <!-- Droite : infos paiement/annulation + bouton « Choisir ma date » -->
+      <div class="paiement">
+        <p class="titre-paiement">Payez en ligne ou sur place</p>
+        <p class="info-paiement">
+          Réservez en ligne, puis payez par carte sur le site ou en espèces le
+          jour de l'atelier. Annulation gratuite jusqu'à 2 jours avant, passé ce
+          délai, 30 % du prix sera retenu.
+        </p>
+        <button
+          class="reservation"
+          onclick="window.location.href = 'reservation.html?atelier=poterie'"
+        >
+          Choisir ma date
+        </button>
+      </div>
+    </div>
+
+    <!-- =============================== -->
+    <!-- AVIS CLIENTS -->
+    <!-- =============================== -->
+    <div class="avis">
+      <div class="avis-titre-note">
+        <h2 class="avis-titre">AVIS CLIENTS</h2>
+        <p class="avis-note">4,8 / 5 sur 41 avis</p>
+      </div>
+      <!-- 3 avis -->
+      <div class="liste-avis">
+        <!-- Avis 1 -->
+        <div class="avis-exemple1">
+          <p class="etoiles1">★★★★★</p>
+          <p class="avis-client1">
+            « Je n'avais jamais touché de terre, <br />
+            et je repars avec un joli bol. <br />
+            Merci ! »
+          </p>
+          <p class="client-date1">Camille – novembre</p>
+        </div>
+        <!-- Avis 2 -->
+        <div class="avis-exemple2">
+          <p class="etoiles2">★★★★★</p>
+          <p class="avis-client2">
+            « Une ambiance détendue et des <br />
+            conseils précieux. J'ai adoré le tour. »
+          </p>
+          <p class="client-date2">Thomas – octobre</p>
+        </div>
+        <!-- Avis 3 -->
+        <div class="avis-exemple1">
+          <p class="etoiles1">★★★★★</p>
+          <p class="avis-client1">
+            « Parfait pour une sortie à deux, <br />
+            on a déjà réservé la suite. »
+          </p>
+          <p class="client-date1">Inès – septembre</p>
+        </div>
+      </div>
+    </div>
+    <!-- =============================== -->
+    <!-- FOOTER (commun à toutes les pages) -->
+    <!-- =============================== -->
+    <footer>
+      <div id="footer1">
+        <img src="img/logo.png" alt="logo" id="logo" />
+        <ul>
+          <li class="titre-footer">Découvrir</li>
+          <li class="prop-footer">Tous les ateliers</li>
+          <li class="prop-footer">Cartes cadeaux</li>
+        </ul>
+        <ul>
+          <li class="titre-footer">Aide</li>
+          <li class="prop-footer">FAQ</li>
+          <li class="prop-footer">Contact</li>
+        </ul>
+        <ul>
+          <li class="titre-footer">Légal</li>
+          <li class="prop-footer">CGV</li>
+          <li class="prop-footer">Mentions légales</li>
+          <li class="prop-footer">Confidentialité</li>
+        </ul>
+        <ul>
+          <li class="titre-footer">Nous trouver</li>
+          <li class="prop-footer">12 rue des Arches, 49100 Angers</li>
+          <li class="prop-footer">bonjour@atelier-exemple.fr</li>
+          <li class="prop-footer">Instagram, TikTok, YouTube</li>
+        </ul>
+      </div>
+
+      <!-- Ligne de copyright -->
+      <div id="footer2">
+        <p id="copyright">
+          © 2026 Kréa Nova – site fictif réalisé dans le cadre d'un projet
+          étudiant
+        </p>
+      </div>
+    </footer>
+    <script src="burger.js"></script>
+    <script src="i18n.js"></script>
+  </body>
+</html>

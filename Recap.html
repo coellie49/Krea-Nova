@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- ########################################################### -->
+<!-- PAGE : Recap.html
+     Réservation étapes 2 et 3 : récapitulatif + paiement
+     Styles : style.css sections 17, 18 et 20 -->
+<!-- ########################################################### -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kréa Nova</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="commande">
+    <!-- =============================== -->
+    <!-- COLONNE GAUCHE : visuel (logo + photo + titre) -->
+    <!-- =============================== -->
+    <div class="visuel">
+      <img class="commande-logo" src="img/logo.png" alt="logo" />
+      <div id="photo-commande">
+        <img src="img/céramique.png" alt="ceramique" />
+      </div>
+      <h1 class="titre-commandes"></h1>
+    </div>
+
+    <!-- =============================== -->
+    <!-- COLONNE DROITE : récapitulatif et paiement -->
+    <!-- =============================== -->
+    <div class="formulaire">
+      <!-- Flèche retour -->
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="none"
+        onclick="history.back()"
+      >
+        <g clip-path="url(#clip0_110_584)">
+          <path
+            d="M35.25 18C35.25 27.5269 27.5269 35.25 18 35.25C8.47309 35.25 0.75 27.5269 0.75 18C0.75 8.47309 8.47309 0.75 18 0.75C27.5269 0.75 35.25 8.47309 35.25 18Z"
+            stroke-width="1.5"
+            stroke="#0E3427"
+          />
+          <path
+            d="M21 11L14 18L21 25"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="#0E3427"
+          />
+        </g>
+        <defs>
+          <clipPath id="clip0_110_584">
+            <rect width="36" height="36" fill="white" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- Frise des étapes : 1 Date & infos / 2 Récap / 3 Paiement -->
+      <div class="frise-etapes">
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">1</p>
+          </div>
+          <p class="type-etapes">Date & infos</p>
+        </div>
+        <div class="trait"></div>
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">2</p>
+          </div>
+          <p class="type-etapes">Récap</p>
+        </div>
+        <div class="trait"></div>
+        <div class="etape">
+          <div class="nb-etape">
+            <p class="numéro">3</p>
+          </div>
+          <p class="type-etapes">Paiement</p>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 : récapitulatif -->
+      <h2 class="titre-form">Récapitulatif de la réservation</h2>
+      <!-- Ticket récap : atelier, date, participants, nom, contact, lieu, total -->
+      <div id="ticket">
+        <div id="titre-modif">
+          <div id="date-titre-recap">
+            <p id="titre-recap">Atelier céramique</p>
+            <p id="recap-rdv">Vendredi 12 décembre, 14 h 00 – 17 h 00</p>
+          </div>
+          <a href="reservation.html" id="modif-lien">modifier</a>
+        </div>
+
+        <div class="recap">
+          <p class="cat-recap">Participants</p>
+          <p class="rep-recap" id="rep-participants">2 personnes</p>
+        </div>
+        <div class="recap">
+          <p class="cat-recap">Nom</p>
+          <p class="rep-recap" id="rep-nom">Jeanne Martin</p>
+        </div>
+        <div class="recap">
+          <p class="cat-recap">Contact</p>
+          <p class="rep-recap" id="rep-contact">
+            06 12 34 56 78, jeanne@mail.fr
+          </p>
+        </div>
+        <div class="recap">
+          <p class="cat-recap">Lieu</p>
+          <p class="rep-recap" id="rep-lieu">12 rue des Arches, Angers</p>
+        </div>
+        <div id="rectangle"></div>
+        <div class="recap">
+          <p class="cat-recap">Total</p>
+          <p class="rep-recap" id="rep-total">140 €</p>
+        </div>
+      </div>
+      <!-- ÉTAPE 3 : mode de paiement -->
+      <p class="form-cat">mode de paiement</p>
+      <!-- Choix du mode de paiement (2 cartes) -->
+      <div id="choix-paiement">
+        <div class="modes-paiement">
+          <p class="type-paiement">Payer en ligne</p>
+          <p class="description-type">Par carte, maintenant</p>
+        </div>
+        <div class="modes-paiement2">
+          <p class="type-paiement2">Payer sur place</p>
+          <p class="description-type2">En espèces, le jour de l'atelier.</p>
+        </div>
+      </div>
+      <!-- Rappel annulation -->
+      <p id="garantie">
+        Annulation gratuite jusqu'à 2 jours avant l'atelier. Passé ce délai, 30
+        % du prix sera retenu.
+      </p>
+      <!-- Case à cocher CGV -->
+      <div id="conditions">
+        <input type="checkbox" name="check" id="check" />
+        <label for="check"
+          >J'accepte les conditions générales de vente et la politique
+          d'annulation.</label
+        >
+      </div>
+      <p id="erreur-recap" class="message-form" role="alert" hidden></p>
+      <button id="recap-btn">Réserver</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

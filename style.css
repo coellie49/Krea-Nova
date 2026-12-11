@@ -1,0 +1,5291 @@
+/* ############################################################
+   KRÉA NOVA : style.css
+   Les règles n'ont pas été modifiées : elles ont seulement été rangées
+   par section. Ctrl+F « SECTION n » pour retrouver une partie.
+   ------------------------------------------------------------
+   PARTIE 1 : STYLES COMMUNS
+   SECTION 1  : VARIABLES + POLICE + RÈGLES GLOBALES
+   SECTION 2  : CURSEUR « MAIN »
+   SECTION 3  : COMMUN : HEADER + NAVIGATION
+   SECTION 4  : COMMUN : MENU DÉROULANT « ATELIERS »
+   SECTION 5  : COMMUN : FOOTER
+   SECTION 6  : CARTES ATELIER (partagées)
+   PARTIE 2 : STYLES PAR PAGE
+   SECTION 7  : ACCUEIL : ANIMATION D'ENTRÉE
+   SECTION 8  : ACCUEIL : HERO + BARRE DE RECHERCHE
+   SECTION 9  : ACCUEIL : LES PLUS BOOKÉS
+   SECTION 10 : ACCUEIL : CATÉGORIES D'ACTIVITÉ
+   SECTION 11 : ACCUEIL : OFFRIR UN ATELIER
+   SECTION 12 : PAGE ATELIERS : BANDEAU + FILTRES
+   SECTION 13 : PAGE ATELIERS : GRILLE
+   SECTION 14 : FICHE ACTIVITÉ : EN-TÊTE
+   SECTION 15 : FICHE ACTIVITÉ : DÉROULÉ
+   SECTION 16 : FICHE ACTIVITÉ : CARTE RÉSERVATION
+   SECTION 17 : FICHE ACTIVITÉ : AVIS CLIENTS
+   SECTION 18 : PAGES COMMANDE : MISE EN PAGE
+   SECTION 19 : PAGES COMMANDE : FORMULAIRE + FRISE D'ÉTAPES
+   SECTION 20 : RESERVATION.HTML : DATE / HEURE / PARTICIPANTS
+   SECTION 21 : RECAP.HTML : TICKET + PAIEMENT
+   SECTION 22 : PAIEMENT.HTML
+   SECTION 23 : CONNEXION.HTML
+   SECTION 24 : CONFIRMATION PAIEMENT
+   SECTION 25 : PAGE COMPTE
+   SECTION 26 : PAGE CONTACT
+   SECTION 27 : PAGE CARTE CADEAU
+   PARTIE 3 : RESPONSIVE (à garder à la fin, dans cet ordre)
+   SECTION 28 : RESPONSIVE 1200px / 1024px / 768px / 480px
+   SECTION 29 : RESERVATION + RECAP SUR UN SEUL ÉCRAN (≥ 1025px)
+   SECTION 30 : MENU BURGER (téléphone)
+   SECTION 31 : MAQUETTE TÉLÉPHONE (≤ 768px)
+   ############################################################ */
+
+/* ############################################################
+   PARTIE 1 : STYLES COMMUNS À TOUTES LES PAGES
+   Variables, règles globales, curseur, header, menu, footer, cartes
+   ############################################################ */
+
+/* ============================================================
+   SECTION 1 : VARIABLES + POLICE + RÈGLES GLOBALES
+   Couleurs :root, @font-face, body, règles valables partout
+   (img, listes, [hidden]) et petits styles partagés (.titre-rose, .gras)
+   ============================================================ */
+
+/* couleur variable et texte*/
+
+:root {
+  --beige-principal: #ffe3bd;
+  --vert-principal: #0e3427;
+  --rose-principal: #dd0076;
+  --beige-blanc-casse: #f7eedf;
+  --beige-fonce: #f6d4a7;
+  --vert-nuit: #071c14;
+  --vert-texte-secondaire: #3e5a4e;
+  --invisible: #1fe0;
+  --rose-clair: #f7a1c9;
+  --rose-prix: #a3215f;
+}
+
+@font-face {
+  font-family: partiel;
+  src: url("typo/Typo Partiels.ttf");
+}
+
+body {
+  background-color: var(--beige-principal);
+  margin: 0;
+  padding: 0;
+}
+
+/* RÈGLE GLOBALE : enlève les puces de toutes les listes, sur toutes les pages */
+
+ul {
+  list-style: none;
+}
+
+/* Fait obéir l'attribut hidden même aux éléments qui ont un display */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Les images ne dépassent jamais leur conteneur */
+
+img {
+  max-width: 100%;
+}
+
+.titre-rose {
+  color: var(--rose-clair);
+  font-family: partiel;
+  font-size: 6.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
+  margin-bottom: 0;
+}
+
+.gras {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.55rem */
+}
+
+/* ============================================================
+   SECTION 2 : CURSEUR « MAIN »
+   Boutons et éléments cliquables des pages, puis pages du parcours
+   (réservation, récap, paiement, connexion : toutes ont <body class="commande">)
+   ============================================================ */
+
+.cursor:hover,
+.titre-footer:hover,
+.prop-footer:hover,
+.filtre:hover,
+.btn:hover,
+.en-tête-fav:hover,
+.en-tête-reservation:hover,
+.reservation:hover,
+#recap-btn:hover,
+#recap-btn,
+#reservation-btn,
+#check:hover,
+.btn-quefaire1,
+.btn-quefaire2,
+#btn1,
+#btn2,
+#btn-contact {
+  cursor: pointer;
+}
+
+body.commande button,
+body.commande label[for],
+body.commande select,
+body.commande input[type="checkbox"],
+body.commande #modif-lien,
+body.commande .formulaire > svg, /* flèche retour */
+.jour1,
+.jour2,
+.creneau1,
+.creneau2 {
+  cursor: pointer;
+}
+
+body.commande button:disabled {
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   SECTION 3 : COMMUN : HEADER + NAVIGATION
+   Toutes les pages : header, logo, menu, langue
+   ============================================================ */
+
+/* nav */
+
+#header {
+  position: absolute;
+  display: flex;
+  padding: 20px 40px;
+  justify-content: space-between;
+  align-items: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+}
+
+header {
+  position: relative;
+  display: flex;
+  padding: 20px 40px;
+  justify-content: space-between;
+  align-items: center;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background-color: var(--vert-principal);
+}
+
+#logo {
+  display: flex;
+  width: 112px;
+  height: 84px;
+  justify-content: center;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+
+#nav {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+#nav a {
+  color: var(--beige-principal);
+  text-decoration: none;
+}
+
+#nav_picto {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#langue {
+  color: var(--beige-principal);
+  /* Texte/Petit – 14 */
+  font-family: Outfit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 21px */
+  background: none;
+  border: none;
+}
+
+#langue:hover {
+  cursor: pointer;
+}
+
+/* ============================================================
+   SECTION 4 : COMMUN : MENU DÉROULANT « ATELIERS »
+   Toutes les pages : sous-menu (.sousNav) + bloc offre
+   ============================================================ */
+
+/* menu deroulant*/
+
+#Ateliers {
+  padding: 20px 0;
+  margin: -20px 0;
+}
+
+.sousNav {
+  /* toujours dans la page, mais invisible : permet un petit délai à la fermeture */
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.25s; /* attend 0,25 s avant de se cacher */
+
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 40px 40px 48px;
+  border-top: 1px solid var(--beige-principal);
+  background: var(--vert-principal);
+  list-style: none;
+}
+
+/* Pont invisible : comble le vide entre « Ateliers » et le sous-menu */
+
+.sousNav::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 60px;
+}
+
+#Ateliers:hover > .sousNav,
+#Ateliers:focus-within > .sousNav {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s; /* à l'ouverture : immédiat */
+}
+
+.sousNav > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.section {
+  list-style: none;
+  display: flex;
+  padding-left: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 0 0;
+  border-left: 1px solid var(--beige-principal);
+}
+
+#fondImg {
+  display: flex;
+  padding: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  background-color: var(--beige-principal);
+}
+
+#offre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 0 0;
+}
+
+#btn-offre {
+  color: var(--beige-blanc-casse);
+  font-family: Outfit;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  display: flex;
+  width: 100%;
+  height: 56px;
+  padding: 0 28px;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--rose-principal);
+}
+
+#btn-offre:hover {
+  cursor: pointer;
+}
+
+#img-Menu {
+  display: flex;
+  height: 200px;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  width: 100%;
+  object-fit: cover;
+}
+
+.sous-section {
+  color: var(--beige-principal);
+  font-family: Outfit;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 26.35px */
+  text-decoration: none;
+}
+
+.Nom-Section {
+  color: var(--beige-principal);
+  font-family: Outfit;
+  font-size: 44px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 95%; /* 41.8px */
+  letter-spacing: -1.32px;
+}
+
+/* ============================================================
+   SECTION 5 : COMMUN : FOOTER
+   Toutes les pages
+   ============================================================ */
+
+/* footer */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  background: var(--vert-nuit);
+}
+
+#footer1 {
+  display: flex;
+  padding: 64px 40px 32px 40px;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.titre-footer {
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 24.8px */
+}
+
+.prop-footer {
+  color: var(--beige-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 24.8px */
+}
+
+#footer2 {
+  display: flex;
+  padding-bottom: 32px;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+#copyright {
+  color: var(--beige-fonce);
+  text-align: center;
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 21px */
+}
+
+/* ============================================================
+   SECTION 6 : CARTES ATELIER (partagées)
+   index.html ET atelier.html : .cards-atelier, .photo, .fav (cœur), .contenu, .prix, .btn
+   + carte masquée par un filtre (.cache), cœur cliquable, image de la photo
+   ============================================================ */
+
+.cards-atelier {
+  position: relative;
+  display: flex;
+  width: 46%;
+  padding: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--beige-fonce);
+}
+
+.img-bookes {
+  display: flex;
+  height: 20rem;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  object-fit: cover;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  height: 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.fav {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: var(--beige-principal);
+}
+
+.coeur {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.contenu {
+  display: flex;
+  padding: 20px 8px 6px 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  align-self: stretch;
+}
+
+.titre-cards {
+  margin: 0;
+  color: var(--vert-principal);
+
+  /* Titre/S – 30 */
+  font-family: "DM Sans";
+  font-size: 1.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.15625rem */
+  letter-spacing: -0.0375rem;
+}
+
+.description {
+  align-self: stretch;
+  color: var(--vert-texte-secondaire);
+  margin: 0;
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 24.8px */
+}
+
+.infos {
+  margin: 0;
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 23.25px */
+}
+
+.prix-btn {
+  display: flex;
+  padding-top: 16px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+}
+
+.prix {
+  color: var(--rose-prix);
+
+  /* Prix – 44 */
+  font-family: "DM Sans";
+  font-size: 2.75rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 100%; /* 2.75rem */
+  letter-spacing: -0.0825rem;
+}
+
+.btn {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--rose-principal);
+  color: var(--beige-blanc-casse);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* Carte masquée par un filtre */
+
+.cards-atelier.cache {
+  display: none;
+}
+
+/* Cœur des cartes, cliquable */
+
+.fav {
+  cursor: pointer;
+}
+
+.fav .coeur path {
+  transition: fill 0.2s ease;
+}
+
+.fav.actif .coeur path {
+  fill: var(--rose-principal); /* cœur plein quand c'est un favori */
+}
+
+.fav:focus-visible {
+  outline: 2px solid var(--rose-principal);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ############################################################
+   PARTIE 2 : STYLES PAR PAGE
+   Dans l'ordre : accueil, ateliers, fiche, parcours de réservation,
+   connexion, confirmation, compte, contact, carte cadeau
+   ############################################################ */
+
+/* ============================================================
+   SECTION 7 : ACCUEIL : ANIMATION D'ENTRÉE
+   index.html : barres noires + pinceau
+   ============================================================ */
+
+/* animation d'entrée */
+
+:root {
+  --ligne: 0.9s; /* durée d'une bande : c'est le seul réglage à changer */
+  --easing: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html.intro,
+html.intro body {
+  overflow: hidden;
+}
+
+#bars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none; /* ne bloque plus les clics */
+}
+
+#anim1,
+#anim2,
+#anim3,
+#anim4 {
+  background-color: #000;
+  transform-origin: right;
+  height: 25vh;
+  animation: reveal var(--ligne) var(--easing) forwards;
+}
+
+#anim2 {
+  animation-delay: calc(var(--ligne) * 1);
+}
+
+#anim3 {
+  animation-delay: calc(var(--ligne) * 2);
+}
+
+#anim4 {
+  animation-delay: calc(var(--ligne) * 3);
+}
+
+/* lignes 2 et 4 : la barre se retire de droite à gauche */
+
+#anim2,
+#anim4 {
+  transform-origin: left;
+}
+
+@keyframes reveal {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+#imgAnim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  height: 25vh;
+  pointer-events: none;
+  transform-origin: 50% 50%; /* point de pivot du balancement : à ajuster vers la pointe du pinceau */
+  animation:
+    animImg calc(var(--ligne) * 4) var(--easing) forwards,
+    wobble calc(var(--ligne) / 3) ease-in-out 12 alternate;
+}
+
+/* Déplacement : zigzag, avec retournement du pinceau à chaque ligne */
+
+@keyframes animImg {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  24.99% {
+    translate: calc(100vw - 100%) 0;
+    scale: 1 1;
+  }
+  25% {
+    translate: calc(100vw - 100%) 25vh;
+    scale: -1 1;
+  }
+  49.99% {
+    translate: 0 25vh;
+    scale: -1 1;
+  }
+  50% {
+    translate: 0 50vh;
+    scale: 1 1;
+  }
+  74.99% {
+    translate: calc(100vw - 100%) 50vh;
+    scale: 1 1;
+  }
+  75% {
+    translate: calc(100vw - 100%) 75vh;
+    scale: -1 1;
+  }
+  100% {
+    translate: 0 75vh;
+    scale: -1 1;
+    visibility: hidden;
+  }
+}
+
+/* Balancement : 3 allers-retours par ligne (12 au total, fini) */
+
+@keyframes wobble {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+/* Intro déjà vue pendant cette visite, ou mouvement réduit : on la saute */
+
+html.sans-intro #bars,
+html.sans-intro #imgAnim {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bars,
+  #imgAnim {
+    display: none;
+  }
+}
+
+/* ============================================================
+   SECTION 8 : ACCUEIL : HERO + BARRE DE RECHERCHE
+   index.html : hero dégradé, barre de recherche, puis texte du hero (#titre-hero, #baseline-hero, #texte-hero)
+   ============================================================ */
+
+/* Hero */
+
+.hero {
+  position: relative;
+  display: flex;
+  height: 670px;
+  padding: 0 40px 64px 40px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  background: radial-gradient(
+    41.41% 43.48% at 50% 47.64%,
+    #dd0076 0%,
+    #8a0d4f 30%,
+    #0e3427 72%,
+    #071c14 100%
+  );
+}
+
+#contenue_hero {
+  display: flex;
+  height: 45rem;
+  padding: 0 2.5rem 4rem 2.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+}
+
+/* barre de recherche */
+
+#recherche {
+  display: flex;
+  width: 35rem;
+  padding: 0.375rem 0.375rem 0.375rem 0.25rem;
+  align-items: center;
+  position: absolute;
+  right: 28 rem;
+  bottom: 5.4375rem;
+  border: 1px solid var(--beige-principal);
+  background: var(--invisible);
+}
+
+.type-recherche {
+  display: flex;
+  height: 44px;
+  padding: 0 18px;
+  align-items: center;
+  flex: 1 0 0;
+}
+
+.text-recherche {
+  color: var(--beige-principal);
+
+  font-family: Outfit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%;
+}
+
+.separateur {
+  width: 1px;
+  height: 22px;
+  flex-shrink: 0;
+  background: var(--beige-principal);
+}
+
+#btn-recherche {
+  display: flex;
+  height: 44px;
+  padding: 0 28px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 22px;
+  background: var(--rose-principal);
+  color: var(--beige-blanc-casse);
+
+  /* Bouton – 15 */
+  font-family: Outfit;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 15px */
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+
+/* ----- Champs réels de la barre de recherche ----- */
+
+#recherche {
+  margin: 0;
+  width: 40rem; /* un peu plus large pour que la date tienne */
+}
+
+.type-recherche {
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.type-date {
+  flex: 1.3 0 0; /* le champ date a besoin de plus de place */
+}
+
+.type-recherche:focus-within {
+  background: rgba(255, 227, 189, 0.08);
+}
+
+.champ-recherche {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--beige-principal);
+  font-family: Outfit;
+  font-size: 16px;
+  line-height: 155%;
+  cursor: pointer;
+  color-scheme: dark; /* calendrier et menus en thème sombre */
+}
+
+select.champ-recherche {
+  appearance: none;
+  padding-right: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23ffe3bd' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat right center;
+}
+
+.champ-recherche option {
+  background: var(--vert-principal);
+  color: var(--beige-principal);
+}
+
+#btn-recherche {
+  cursor: pointer;
+  border: none;
+}
+
+#titre-hero {
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 1.05rem */
+  letter-spacing: 0.2625rem;
+  text-transform: uppercase;
+}
+
+#baseline-hero {
+  width: 32.5rem;
+  position: absolute;
+  right: 30rem;
+  bottom: 12.0625rem;
+  color: #ffe3bd;
+  text-align: center;
+
+  /* Texte/Grand – 19 */
+  font-family: "DM Sans";
+  font-size: 1.1875rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 155%; /* 1.84063rem */
+}
+
+#texte-hero {
+  display: flex;
+  height: 28.625rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  left: 28rem;
+  top: 4rem;
+}
+
+/* ============================================================
+   SECTION 9 : ACCUEIL : LES PLUS BOOKÉS
+   index.html : titre + conteneur des cartes
+   ============================================================ */
+
+#bookes {
+  display: flex;
+  padding: 56px 40px 72px 40px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  align-self: stretch;
+}
+
+#titre-typo {
+  color: var(--vert-principal);
+  font-family: partiel;
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 95%;
+}
+
+#fiche {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  align-self: stretch;
+}
+
+/* cards */
+
+.img-cards {
+  display: flex;
+  height: 440px;
+  width: 544px;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+/* ============================================================
+   SECTION 10 : ACCUEIL : CATÉGORIES D'ACTIVITÉ
+   index.html : liste cliquable + aperçu incliné
+   ============================================================ */
+
+/* categorie d'activite */
+
+#cat-activité {
+  display: flex;
+  padding: 64px 40px 96px 40px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  align-self: stretch;
+  background: var(--vert-principal);
+  max-height: 800px;
+}
+
+#list-aperçu {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+  align-self: stretch;
+}
+
+#titre-typo2 {
+  color: var(--beige-principal);
+
+  /* Titre/L – 72 */
+  font-family: partiel;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 95%; /* 60.8px */
+}
+
+.liste-pos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-bottom: 1px solid var(--beige-principal);
+}
+
+.liste-pos:hover {
+  cursor: pointer;
+  transform: scale(1.05);
+}
+
+#liste {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+}
+
+.titre-liste {
+  color: var(--beige-principal);
+
+  /* Titre/M – 52 */
+  font-family: "DM Sans";
+  font-size: 52px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 100%; /* 52px */
+  letter-spacing: -1.56px;
+}
+
+.liste-pos.actif .titre-liste {
+  color: #f7a1c9; /* couleur du titre cliqué */
+}
+
+.liste-info {
+  color: var(--beige-principal);
+  text-align: right;
+  font-family: "DM Sans";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 23.25px */
+}
+
+#aperçu {
+  display: flex;
+  transform: rotate(2deg);
+  padding: 0.875rem;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--beige-principal);
+  height: 420px;
+  width: 320px;
+}
+
+#img-aperçu {
+  display: flex;
+  width: 320px;
+  height: 420px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cat-activité {
+  display: flex;
+  padding: 4rem 2.5rem 6rem 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5rem;
+  align-self: stretch;
+  background: var(--vert-principal);
+}
+
+/* ============================================================
+   SECTION 11 : ACCUEIL : OFFRIR UN ATELIER
+   index.html : carte cadeau rose + boutons
+   ============================================================ */
+
+/* offrir un atelier */
+
+#offrir {
+  display: flex;
+  padding: 64px 40px 96px 40px;
+  align-items: center;
+  align-self: stretch;
+}
+
+#visuel-carte {
+  display: flex;
+  padding: 30px 0;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1 0 0;
+}
+
+#visuel-carte:hover {
+  transform: rotate(2deg);
+}
+
+#carte-cadeau {
+  display: flex;
+  width: 360px;
+  height: 230px;
+  transform: rotate(-4deg);
+  padding: 28px;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: var(--rose-principal);
+}
+
+#texte-offrir {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  flex: 1 0 0;
+}
+
+#btn-offrir {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+#offrir-carte {
+  display: flex;
+  height: 56px;
+  padding: 0 28px;
+  justify-content: center;
+  align-items: center;
+  background: var(--invisible);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 15px */
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+
+#offrir-carte:hover {
+  background-color: var(--vert-principal);
+  color: var(--beige-principal);
+}
+
+#teams {
+  display: flex;
+  height: 56px;
+  padding: 0 28px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--vert-principal);
+  background-color: var(--invisible);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 15px */
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+
+#teams:hover {
+  background-color: var(--vert-principal);
+  color: var(--beige-principal);
+}
+
+#txt-carte1 {
+  color: var(--beige-blanc-casse);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 14.4px */
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+#txt-carte2 {
+  color: var(--beige-blanc-casse);
+  font-family: "DM Sans";
+  font-size: 44px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 100%; /* 44px */
+  letter-spacing: -1.32px;
+}
+
+#txt-carte3 {
+  color: var(--beige-blanc-casse);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 21px */
+}
+
+#txt-offrir1 {
+  color: var(--vert-principal);
+  font-family: partiel;
+  font-size: 60px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 95%; /* 57px */
+}
+
+#txt-offrir2 {
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 24.8px */
+}
+
+/* ============================================================
+   SECTION 12 : PAGE ATELIERS : BANDEAU + FILTRES
+   atelier.html : titre « Nos ateliers », boutons de filtres
+   ============================================================ */
+
+/* Nos activités */
+
+#bandeau {
+  display: flex;
+  height: 402px;
+  padding: 56px 40px 0 40px;
+  justify-content: space-between;
+  align-items: flex-end;
+  align-self: stretch;
+  background-color: var(--vert-principal);
+}
+
+#titre-bandeau {
+  color: var(--beige-principal);
+  font-family: partiel;
+  font-size: 100px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 100px */
+}
+
+#p-bandeau {
+  color: var(--beige-principal);
+
+  /* Texte/Grand – 19 */
+  font-family: "DM Sans";
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 155%; /* 29.45px */
+}
+
+#photo-aperçu {
+  display: flex;
+  width: 20rem;
+  height: 26.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-2deg);
+}
+
+#aperçu-img {
+  display: flex;
+  transform: rotate(2deg);
+  padding: 0.875rem;
+  flex-direction: column;
+  align-items: flex-start;
+  position: absolute;
+  right: 2.47356rem;
+  top: 9.4375rem;
+  background: var(--beige-principal);
+}
+
+#filtres {
+  display: flex;
+  padding: 80px 40px 16px 40px;
+  align-items: center;
+  align-content: center;
+  gap: 10px;
+  align-self: stretch;
+  flex-wrap: wrap;
+}
+
+#recap-recherche,
+#aucun-resultat {
+  margin: 0;
+  padding: 8px 40px 0;
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 16px;
+}
+
+.filtre {
+  display: flex;
+  height: 48px;
+  padding: 0 20px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--vert-principal);
+  background: var(--invisible);
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 24.8px */
+}
+
+/* Filtre sélectionné */
+
+.filtre.actif {
+  background: var(--vert-principal);
+  color: var(--beige-fonce);
+}
+
+/* ============================================================
+   SECTION 13 : PAGE ATELIERS : GRILLE
+   atelier.html : conteneur des cartes
+   ============================================================ */
+
+#liste-atelier {
+  display: flex;
+  padding: 3rem 2.5rem 6rem 2.5rem;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 3.5rem 2.5rem;
+  align-self: stretch;
+  flex-wrap: wrap;
+  opacity: 0.9;
+  flex-direction: row;
+}
+
+/* ============================================================
+   SECTION 14 : FICHE ACTIVITÉ : EN-TÊTE
+   fiche_*.html : titre, boutons, photos
+   ============================================================ */
+
+/* fiche atelier */
+
+#en-tête-photo {
+  display: flex;
+  padding-bottom: 3rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex: 1 0 0;
+}
+
+#en-tête-photo2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  align-self: stretch;
+  flex-direction: row;
+}
+
+.en-tête-fondImg {
+  display: flex;
+  padding: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  background: var(--beige-principal);
+}
+
+.en-tête-fondImg2 {
+  display: flex;
+  padding: 0.625rem;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  background: var(--beige-principal);
+}
+
+.img-fiche {
+  display: flex;
+  height: 18.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.img-fiche2 {
+  display: flex;
+  height: 8.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.en-tête {
+  display: flex;
+  padding: 2.5rem 2.5rem 0 2.5rem;
+  align-items: flex-end;
+  gap: 3rem;
+  align-self: stretch;
+  background: var(--vert-principal);
+}
+
+.en-tête-texte {
+  display: flex;
+  width: 43.75rem;
+  padding-bottom: 3.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.en-tête-titre {
+  color: var(--beige-principal);
+  font-family: Untitled1;
+  font-size: 6rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 6rem */
+}
+
+.en-tête-atelier {
+  color: var(--beige-principal);
+
+  /* Texte/Grand – 19 */
+  font-family: "DM Sans";
+  font-size: 1.1875rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 155%; /* 1.84063rem */
+}
+
+.en-tête-note {
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.45313rem */
+}
+
+.en-tête-action {
+  display: flex;
+  padding-top: 0.75rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.en-tête-reservation {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--beige-blanc-casse);
+  background: var(--rose-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+.en-tête-fav {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--beige-principal);
+  background: var(--vert-principal);
+  color: var(--beige-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 15 : FICHE ACTIVITÉ : DÉROULÉ
+   fiche_*.html : 4 étapes (.frise)
+   ============================================================ */
+
+/* deroulé de l'atelier*/
+
+.deroulé {
+  display: flex;
+  padding: 5.5rem 2.5rem 4.5rem 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5rem;
+  align-self: stretch;
+}
+
+.titre-deroulé {
+  color: var(--vert-principal);
+
+  /* Titre/L – 72 */
+  font-family: Untitled1;
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 95%; /* 3.8rem */
+}
+
+.frise {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  align-self: stretch;
+}
+
+.titre-frise {
+  color: var(--rose-principal);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 125%; /* 1.71875rem */
+}
+
+.info-frise {
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+  align-self: stretch;
+}
+
+/* ============================================================
+   SECTION 16 : FICHE ACTIVITÉ : CARTE RÉSERVATION
+   fiche_*.html : prix + paiement
+   ============================================================ */
+
+/* carte reservation */
+
+.carte-reservation {
+  display: flex;
+  height: 22.4375rem;
+  padding: 0 2.5rem 6rem 2.5rem;
+  align-items: flex-start;
+  gap: 1rem;
+  align-self: stretch;
+}
+
+.prix-details {
+  display: flex;
+  padding: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 0;
+  background: var(--beige-blanc-casse);
+}
+
+.prix-personne {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  padding-bottom: 0;
+}
+
+.prix-reservation {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 0; /* 3.8rem */
+  letter-spacing: 0;
+}
+
+.reservation-personne {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+.reservation-info {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%;
+}
+
+.paiement {
+  display: flex;
+  height: 20.8125rem;
+  padding: 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  flex: 1 0 0;
+  background: var(--rose-principal);
+}
+
+.titre-paiement {
+  color: var(--beige-blanc-casse);
+  font-family: "DM Sans";
+  font-size: 2.25rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.5875rem */
+  letter-spacing: -0.045rem;
+}
+
+.info-paiement {
+  color: var(--beige-blanc-casse);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+  align-self: stretch;
+}
+
+.reservation {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--beige-principal);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 17 : FICHE ACTIVITÉ : AVIS CLIENTS
+   fiche_*.html
+   ============================================================ */
+
+/* avis */
+
+.avis {
+  display: flex;
+  padding: 6rem 2.5rem 6.875rem 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+  align-self: stretch;
+  background: var(--vert-principal);
+}
+
+.avis-titre-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  align-self: stretch;
+}
+
+.avis-titre {
+  color: var(--beige-principal);
+  font-family: Untitled1;
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 95%; /* 3.8rem */
+}
+
+.avis-note {
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 2.5rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 155%; /* 3.875rem */
+}
+
+.avis-exemple1 {
+  display: flex;
+  transform: rotate(2deg);
+  padding: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 0 0;
+  background: var(--beige-blanc-casse);
+}
+
+.etoiles1 {
+  color: var(--rose-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+.avis-client1 {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.9375rem */
+}
+
+.client-date1 {
+  color: var(--vert-principal);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+.avis-exemple2 {
+  display: flex;
+  transform: rotate(-4.939deg);
+  padding: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 0 0;
+  background: var(--rose-principal);
+}
+
+.etoiles2 {
+  color: var(--beige-blanc-casse);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+.avis-client2 {
+  color: var(--beige-blanc-casse);
+  font-family: "DM Sans";
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.9375rem */
+}
+
+.client-date2 {
+  color: var(--beige-blanc-casse);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+.liste-avis {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  align-self: stretch;
+}
+
+/* ============================================================
+   SECTION 18 : PAGES COMMANDE : MISE EN PAGE
+   reservation / recap / paiement / connexion : colonne visuel + formulaire
+   ============================================================ */
+
+/* commande */
+
+.commande {
+  display: flex;
+  width: 80rem;
+  height: 60rem;
+  align-items: flex-start;
+  background: var(--beige-principal);
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+.visuel {
+  width: 50%;
+  display: flex;
+  padding: 2rem 2.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1 0 0;
+  align-self: stretch;
+  background: radial-gradient(
+    69.78% 45.36% at 50% 45.36%,
+    #dd0076 0%,
+    #8a0d4f 29.33%,
+    #0e3427 85.58%,
+    #0e3427 100%
+  );
+}
+
+.photo-commande {
+  display: flex;
+  height: 27.875rem;
+  padding: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  position: absolute;
+  left: 4.25rem;
+  top: 14.125rem;
+  background: var(--beige-principal);
+}
+
+.titre-commande {
+  width: 37.625rem;
+  position: absolute;
+  right: 0;
+  bottom: 0.75rem;
+  color: var(--beige-principal);
+  font-family: Untitled1;
+  font-size: 6rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%; /* 6rem */
+  text-transform: uppercase;
+}
+
+.commande-logo {
+  width: 7rem;
+  height: 6rem;
+  flex-shrink: 0;
+  aspect-ratio: 7/6;
+}
+
+/* ============================================================
+   SECTION 19 : PAGES COMMANDE : FORMULAIRE + FRISE D'ÉTAPES
+   Formulaire, étapes numérotées, message d'erreur des formulaires de réservation
+   ============================================================ */
+
+/* form */
+
+.formulaire {
+  max-width: 50vh;
+  display: flex;
+  padding: 3.5rem 3.5rem 3rem 3.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.375rem;
+  flex: 1 0 0;
+  align-self: stretch;
+}
+
+.frise-etapes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: stretch;
+}
+
+.etape {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nb-etape {
+  display: flex;
+  width: 1.625rem;
+  height: 1.625rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--rose-principal);
+  background: var(--rose-principal);
+}
+
+.numero {
+  color: var(--beige-blanc-casse);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+.type-etapes {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%; /* 1.3125rem */
+}
+
+.trait {
+  height: 0.0625rem;
+  flex: 1 0 0;
+  background: var(--vert-principal);
+}
+
+/* Messages d'erreur des formulaires de réservation */
+
+.message-form {
+  margin: 0;
+  align-self: stretch;
+  color: var(--rose-prix);
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  line-height: 150%;
+}
+
+/* ============================================================
+   SECTION 20 : RESERVATION.HTML : DATE / HEURE / PARTICIPANTS
+   ============================================================ */
+
+#calendrier {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  align-self: stretch;
+}
+
+.jour1 {
+  display: flex;
+  height: 4rem;
+  width: 6.28;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  border: 1px solid var(--vert-texte-secondaire);
+  background-color: var(--beige-principal);
+}
+
+.jour2 {
+  display: flex;
+  height: 4rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  border: 1px solid var(--rose-principal);
+  background: var(--rose-principal);
+}
+
+.joure {
+  color: var(--vert-principal);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400; /* 1.3125rem */
+  margin-bottom: 0;
+}
+
+.date2 {
+  color: var(--beige-blanc-casse);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800;
+  margin-top: 0;
+}
+
+.date {
+  color: var(--vert-principal);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800; /* 1.71875rem */
+  margin-top: 0;
+}
+
+.joure2 {
+  color: var(--beige-blanc-casse);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+#creneaux {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.creneau1 {
+  display: flex;
+  height: 3rem;
+  padding: 0 1.375rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--vert-texte-secondaire);
+}
+
+.creneau2 {
+  display: flex;
+  height: 3rem;
+  padding: 0 1.375rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--rose-principal);
+  background: var(--rose-principal);
+}
+
+.heure {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+#compteurs-participants {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  background: var(--beige-fonce);
+}
+
+.modif {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--beige-principal);
+  color: var(--vert-principal);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 125%; /* 1.71875rem */
+}
+
+#nbpersonnes {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.55rem */
+}
+
+#nom-tel {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  align-self: stretch;
+}
+
+#reservation-btn {
+  display: flex;
+  height: 3.75rem;
+  padding: 0 1.75rem;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  background: var(--vert-principal);
+  color: var(--beige-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 21 : RECAP.HTML : TICKET + PAIEMENT
+   ============================================================ */
+
+#ticket {
+  display: flex;
+  padding: 1.5rem 1.75rem 1rem 1.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  align-self: stretch;
+  background: var(--beige-blanc-casse);
+}
+
+#titre-modif {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+#titre-recap {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 800;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+#recap-rdv {
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+#modif-lien {
+  color: var(--rose-prix);
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: auto;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+  margin-bottom: 0;
+}
+
+.recap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.cat-recap {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.rep-recap {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#rectangle {
+  height: 0.0625rem;
+  align-self: stretch;
+  background: var(--vert-principal);
+}
+
+#date-titre-recap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+/* Attention : .mode est utilisée par contact.html (coordonnées), pas par Recap.html */
+
+.mode {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.modes-paiement {
+  display: flex;
+  padding: 1rem 1.125rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  flex: 1 0 0;
+  border: 1px solid var(--vert-principal);
+  background: var(--vert-principal);
+}
+
+.modes-paiement2 {
+  display: flex;
+  padding: 1rem 1.125rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  flex: 1 0 0;
+  border: 1px solid var(--vert-principal);
+}
+
+.type-paiement {
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.type-paiement2 {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.description-type {
+  color: var(--beige-principal);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+.description-type2 {
+  color: var(--vert-principal);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  margin-top: 0;
+}
+
+#choix-paiement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  align-self: stretch;
+}
+
+#conditions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#recap-btn {
+  display: flex;
+  height: 3.75rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  background: var(--vert-principal);
+  color: var(--beige-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 22 : PAIEMENT.HTML
+   paiement.html (certains styles sont aussi utilisés par connexion.html)
+   ============================================================ */
+
+/* paiement.html*/
+
+#paiement-info {
+  align-self: stretch;
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+  margin-top: 0;
+}
+
+#mode-de-paiement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  align-self: stretch;
+}
+
+.btn-1 {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.55rem */
+
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.25rem;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  border: 1px solid var(--vert-principal);
+  background-color: var(--invisible);
+}
+
+.btn-2 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.25rem;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  border: 1px solid var(--vert-principal);
+  background: var(--vert-principal);
+
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.55rem */
+}
+
+.mise-en-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  align-self: stretch;
+}
+
+.nom-carte {
+  color: var(--vert-principal);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+.input-carte {
+  display: flex;
+  height: 3rem;
+  padding: 0 1rem;
+  align-items: center;
+  align-self: stretch;
+  background: var(--beige-fonce);
+}
+
+#infos-carte {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  align-self: stretch;
+}
+
+#fiche-prix {
+  display: flex;
+  padding: 1rem 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  align-self: stretch;
+  background: var(--beige-blanc-casse);
+}
+
+.recap-prix {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+#recap-atelier {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+#prix-atelier {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+.prix-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+#txt-prix {
+  color: var(--rose-prix);
+  font-family: "DM Sans";
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 125%; /* 1.5625rem */
+}
+
+#total-prix {
+  color: var(--rose-prix);
+  font-family: "DM Sans";
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 125%; /* 1.5625rem */
+}
+
+/* ============================================================
+   SECTION 23 : CONNEXION.HTML
+   connexion.html : onglets, message, boutons, Google / Apple
+   ============================================================ */
+
+/*connexion*/
+
+#choix-connexion {
+  display: flex;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+/* Onglets « Se connecter » / « Créer un compte » */
+
+.choix-actif,
+.choix-non-actif {
+  display: flex;
+  padding: 1rem 0;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.125rem;
+  font-style: normal;
+  line-height: 155%;
+}
+
+.choix-actif {
+  border-bottom: 3px solid var(--rose-principal);
+  font-weight: 800;
+}
+
+.choix-non-actif {
+  border-bottom: 1px solid var(--vert-principal);
+  font-weight: 400;
+}
+
+/* Message d'erreur ou de confirmation */
+
+#message-connexion {
+  margin: 0;
+  align-self: stretch;
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  line-height: 150%;
+}
+
+#message-connexion.erreur {
+  color: var(--rose-prix);
+}
+
+#message-connexion.succes {
+  color: var(--vert-principal);
+}
+
+#btn-se-connecter {
+  display: flex;
+  height: 3.75rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  background: var(--vert-principal);
+
+  color: var(--beige-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+#centrage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: stretch;
+}
+
+#ou {
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Petit – 14 */
+  font-family: "DM Sans";
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 1.3125rem */
+}
+
+#google {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  border: 1px solid var(--vert-principal);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+#Apple {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  border: 1px solid var(--vert-principal);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 24 : CONFIRMATION PAIEMENT
+   confirmation_paiement.html
+   ============================================================ */
+
+#billet {
+  display: flex;
+  transform: rotate(1.5deg);
+  align-items: flex-start;
+  background: var(--beige-principal);
+}
+
+#billet-gauche {
+  display: flex;
+  padding: 1.75rem 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+
+#votre-billet {
+  color: var(--rose-prix);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+#activité-billet {
+  color: var(--vert-principal);
+
+  /* Titre/S – 30 */
+  font-family: "DM Sans";
+  font-size: 1.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.15625rem */
+  letter-spacing: -0.0375rem;
+}
+
+#recap-billet {
+  color: var(--vert-principal);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+#billet-droit {
+  display: flex;
+  padding: 0 1.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.375rem;
+  align-self: stretch;
+  background: var(--rose-principal);
+}
+
+#reservation-billet {
+  color: var(--beige-blanc-casse);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+#numero-commande {
+  color: var(--beige-blanc-casse);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 125%; /* 1.71875rem */
+}
+
+#picto-confirmation {
+  display: flex;
+  width: 4.5rem;
+  height: 4.5rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 2.25rem;
+  background: var(--beige-principal);
+}
+
+#titre-confirmation {
+  color: var(--beige-principal);
+  text-align: center;
+  font-family: Untitled1;
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 88%; /* 3.52rem */
+  text-transform: uppercase;
+}
+
+#mail-confirmation {
+  color: var(--beige-principal);
+  text-align: center;
+
+  /* Texte/Grand – 19 */
+  font-family: "DM Sans";
+  font-size: 1.1875rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 155%; /* 1.84063rem */
+  width: 32.5rem;
+}
+
+#a-prévoir {
+  display: flex;
+  padding: 4.5rem 2.5rem;
+  align-items: flex-start;
+  gap: 2.5rem;
+  align-self: stretch;
+  flex-direction: row;
+}
+
+.titre-prévoir {
+  color: var(--vert-principal);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 125%; /* 1.71875rem */
+}
+
+.description-prévoir {
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+  align-self: stretch;
+}
+
+#que-faire {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.btn-quefaire1 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--beige-principal);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+.btn-quefaire2 {
+  border: 1px solid var(--beige-principal);
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--beige-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+  background: var(--invisible);
+}
+
+#confirm-hero {
+  display: flex;
+  padding: 5.5rem 2.5rem 6.5rem 2.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  align-self: stretch;
+  background: radial-gradient(
+    45.45% 45.45% at 50% 45.45%,
+    #dd0076 0%,
+    #8a0d4f 24.52%,
+    #0e3427 70.19%,
+    #071c14 100%
+  );
+}
+
+/* ============================================================
+   SECTION 25 : PAGE COMPTE
+   compte.html : onglets, réservations, favoris, mes infos
+   ============================================================ */
+
+#hero-compte {
+  display: flex;
+  padding: 3.5rem 2.5rem 0 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  align-self: stretch;
+  background: var(--vert-principal);
+}
+
+#salut {
+  color: var(--rose-clair);
+  font-family: partiel;
+  font-size: 6.5rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 88%; /* 5.72rem */
+}
+
+#onglets {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.onglet1 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.0625rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.64688rem */
+  background: var(--beige-principal);
+}
+
+.onglet2 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--beige-principal);
+  font-family: "DM Sans";
+  font-size: 1.0625rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.64688rem */
+  background-color: var(--invisible);
+}
+
+#reservation-compte {
+  display: flex;
+  padding: 3.5rem 2.5rem 6rem 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  align-self: stretch;
+}
+
+.classe {
+  color: var(--vert-principal);
+
+  /* Titre/S – 30 */
+  font-family: "DM Sans";
+  font-size: 1.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.15625rem */
+  letter-spacing: -0.0375rem;
+}
+
+.a-venir {
+  display: flex;
+  padding: 1.25rem;
+  align-items: center;
+  gap: 1.75rem;
+  align-self: stretch;
+  background: var(--beige-fonce);
+}
+
+.recap-a-venir {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  flex: 1 0 0;
+}
+
+.decompte {
+  color: var(--rose-prix);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+.a-venir-atelier {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.75rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.0125rem */
+  letter-spacing: -0.035rem;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.a-venir-date {
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%;
+  margin-top: 0; /* 1.55rem */
+}
+
+.action1 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--vert-principal);
+  color: var(--beige-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+.action {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  color: var(--vert-principal);
+  background-color: var(--invisible);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+.passees {
+  display: flex;
+  padding: 1.25rem 0;
+  align-items: center;
+  gap: 1.75rem;
+  align-self: stretch;
+}
+
+.passees-recap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  flex: 1 0 0;
+}
+
+.passees-atelier {
+  color: var(--vert-principal);
+
+  /* Titre/XS – 22 */
+  font-family: "DM Sans";
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 800;
+  margin-bottom: 0;
+}
+
+.passees-date {
+  margin-top: 0;
+  color: var(--vert-texte-secondaire);
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+.passées-action {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--vert-principal);
+  background-color: var(--invisible);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+.passées-action2 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--rose-principal);
+  color: var(--beige-blanc-casse);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* Un panneau d'onglet : même mise en page que l'ancien #reservation-compte */
+
+.panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  align-self: stretch;
+}
+
+/* Les onglets sont maintenant des <button> : on retire le style par défaut */
+
+#onglets button {
+  border: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+#onglets button:focus-visible {
+  outline: 2px solid var(--rose-clair);
+  outline-offset: -2px;
+}
+
+/* Cartes affichées dans l'onglet « mes favoris » */
+
+#liste-favoris {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-self: stretch;
+}
+
+/* Listes de réservations du compte */
+
+#liste-a-venir,
+#liste-passees {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: stretch;
+}
+
+.a-venir img,
+.passee img {
+  width: 7rem;
+  height: 7rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.vide {
+  margin: 0;
+  color: var(--vert-texte-secondaire);
+  font-family: "DM Sans";
+  font-size: 1rem;
+}
+
+/* compte.html : onglet « mes infos » */
+
+#carte-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1.5px solid #0e3427;
+}
+
+#carte-infos p {
+  margin: 0;
+  color: #0e3427;
+}
+
+#btn-deconnexion {
+  padding: 12px 28px;
+  border: 1.5px solid #dd0076;
+  background: transparent;
+  color: #dd0076;
+  font: inherit;
+  cursor: pointer;
+}
+
+#btn-deconnexion:hover {
+  background: #dd0076;
+  color: #ffe3bd;
+}
+
+#info-prenom {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.74375rem */
+}
+
+#info-email {
+  color: var(--vert-principal);
+  font-family: "DM Sans";
+  font-size: 1.125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 155%; /* 1.74375rem */
+}
+
+/* ============================================================
+   SECTION 26 : PAGE CONTACT
+   contact.html
+   ============================================================ */
+
+#contact-hero {
+  display: flex;
+  height: 33.375rem;
+  padding: 3.5rem 2.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  align-self: stretch;
+  background: var(--vert-principal);
+}
+
+#titre-contact-hero {
+  color: var(--beige-principal);
+  font-family: partiel;
+  font-size: 6.25rem;
+  font-style: normal;
+  font-weight: 400;
+  gap: 0;
+}
+
+.titre-contact {
+  color: var(--vert-principal);
+  margin-bottom: 0;
+  /* Titre/S – 30 */
+  font-family: "DM Sans";
+  font-size: 1.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.15625rem */
+  letter-spacing: -0.0375rem;
+}
+
+#baseline-contact {
+  color: var(--beige-principal);
+  margin-top: 0;
+  margin-bottom: 0;
+
+  /* Texte/Grand – 19 */
+  font-family: "DM Sans";
+  font-size: 1.1875rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 155%; /* 1.84063rem */
+  width: 32.5rem;
+}
+
+#contact-site {
+  display: flex;
+  height: 31.125rem;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 0 0;
+  background: var(--beige-fonce);
+}
+
+#contact-excplication {
+  align-self: stretch;
+  color: var(--vert-texte-secondaire);
+  margin-top: 0;
+  margin-bottom: 0;
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+#nom-email {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  align-self: stretch;
+}
+
+#nom-prenom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1 0 0;
+}
+
+#email-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1 0 0;
+}
+
+.cat-contact {
+  color: var(--vert-principal);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+.input-contact {
+  display: flex;
+  height: 3rem;
+  padding: 0 1rem;
+  align-items: center;
+  align-self: stretch;
+  background: var(--beige-principal);
+  width: 32.3rem;
+}
+
+.contact-mode {
+  display: flex;
+  padding: 4.5rem 2.5rem 6rem 2.5rem;
+  align-items: flex-start;
+  gap: 2.5rem;
+  align-self: stretch;
+}
+
+.input-contact1 {
+  display: flex;
+  height: 3rem;
+  padding: 0 1rem;
+  align-items: center;
+  align-self: stretch;
+  background: var(--beige-principal);
+  width: fit-content;
+}
+
+#mode-contact {
+  display: flex;
+  height: 19rem;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5625rem;
+  flex: 1 0 0;
+  background: var(--beige-fonce);
+}
+
+#btn-contact {
+  margin-top: 20px;
+  display: flex;
+  height: 3.5rem;
+  width: 552px;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  align-self: stretch;
+  background: var(--rose-principal);
+  color: var(--beige-blanc-casse);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 27 : PAGE CARTE CADEAU
+   cartecadeau.html
+   ============================================================ */
+
+#fiche-carte-cadeau {
+  display: flex;
+  width: 40rem;
+  padding: 3rem 2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: var(--beige-blanc-casse);
+}
+
+#pas-carte-cadeau {
+  display: flex;
+  width: 18.75rem;
+  height: 11.875rem;
+  transform: rotate(4deg);
+  padding: 1.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 2px solid var(--rose-principal);
+}
+
+#txt-carte-cadeau1 {
+  color: var(--rose-principal);
+
+  /* Label – 12 */
+  font-family: "DM Sans";
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 120%; /* 0.9rem */
+  letter-spacing: 0.1125rem;
+  text-transform: uppercase;
+}
+
+#txt-carte-cadeau2 {
+  color: var(--rose-principal);
+
+  /* Titre/S – 30 */
+  font-family: "DM Sans";
+  font-size: 1.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.15625rem */
+  letter-spacing: -0.0375rem;
+}
+
+#txt-carte-cadeau3 {
+  color: var(--vert-principal);
+  text-align: center;
+
+  /* Titre/S – 30 */
+  font-family: "DM Sans";
+  font-size: 1.875rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 115%; /* 2.15625rem */
+  letter-spacing: -0.0375rem;
+}
+
+#txt-comment {
+  align-self: stretch;
+  color: var(--vert-texte-secondaire);
+  text-align: center;
+
+  /* Texte/Normal – 16 */
+  font-family: "DM Sans";
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 155%; /* 1.55rem */
+}
+
+#btn-carte-cadeau {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#btn1 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--rose-principal);
+  color: var(--beige-blanc-casse);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+}
+
+#btn2 {
+  display: flex;
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--vert-principal);
+  color: var(--vert-principal);
+
+  /* Bouton – 15 */
+  font-family: "DM Sans";
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%; /* 0.9375rem */
+  letter-spacing: 0.04688rem;
+  text-transform: uppercase;
+  background-color: var(--invisible);
+}
+
+.carte-cadeau-body {
+  display: flex;
+  padding: 4.5rem 2.5rem 6rem 2.5rem;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+}
+
+/* ############################################################
+   PARTIE 3 : RESPONSIVE (tablette et téléphone)
+   À garder APRÈS la partie 2 : ces media queries écrasent les règles de base
+   Ordre : 1200px, 1024px, 768px, 480px, puis écran de réservation (ordinateur),
+   puis menu burger, puis maquette téléphone (le dernier mot appartient à la maquette)
+   ############################################################ */
+
+/* ============================================================
+   SECTION 28 : RESPONSIVE : 1200px / 1024px / 768px / 480px
+   Les règles d'origine ne sont pas modifiées : ces media queries viennent APRÈS et les
+   écrasent uniquement sur petits écrans. Points de rupture : 1200px / 1024px / 768px / 480px
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   ≤ 1200px : petits ordinateurs
+   - le hero n'utilise plus de positions absolues
+   - la page commande devient fluide
+   ------------------------------------------------------------ */
+
+@media (max-width: 1200px) {
+  /* Hero : on remet les textes dans le flux normal */
+  .hero {
+    height: auto;
+    min-height: 670px;
+    padding: 9rem 2.5rem 4rem;
+    gap: 2rem;
+  }
+  #contenue_hero {
+    height: auto;
+    padding: 0;
+    gap: 2rem;
+  }
+  #texte-hero,
+  #baseline-hero,
+  #recherche {
+    position: static;
+  }
+  #texte-hero {
+    height: auto;
+  }
+  #baseline-hero {
+    width: 100%;
+    max-width: 32.5rem;
+  }
+  #recherche {
+    width: 100%;
+    max-width: 35rem;
+    box-sizing: border-box;
+  }
+
+  /* Pages commande : plus de largeur fixe de 80rem */
+  .commande {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------
+   ≤ 1024px : tablettes
+   ------------------------------------------------------------ */
+
+@media (max-width: 1024px) {
+  body {
+    overflow-x: hidden; /* évite le scroll horizontal dû aux éléments inclinés */
+  }
+
+  /* Header / navigation */
+  #header,
+  header {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 16px 1.5rem;
+  }
+  nav,
+  #nav {
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  /* Menu déroulant Ateliers */
+  .sousNav {
+    padding: 2rem 1.5rem;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .sousNav > li {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .section {
+    flex: 1 1 12rem;
+  }
+  #offre {
+    flex: 1 1 100%;
+  }
+  .Nom-Section {
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+  }
+
+  /* Accueil : cartes + catégories */
+  #bookes,
+  #cat-activité,
+  #offrir {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  #fiche {
+    gap: 2rem;
+  }
+  .img-cards {
+    width: 100%;
+    max-width: 544px;
+  }
+  #cat-activité {
+    max-height: none; /* sinon le contenu déborde quand il se resserre */
+  }
+  #list-aperçu {
+    gap: 2rem;
+  }
+  .titre-liste {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+  }
+
+  /* Footer */
+  #footer1 {
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  /* Page ateliers */
+  #bandeau {
+    height: auto;
+    min-height: 402px;
+    padding: 3rem 1.5rem 2rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  #titre-bandeau {
+    font-size: clamp(3rem, 11vw, 6.25rem);
+  }
+  #filtres {
+    padding: 3rem 1.5rem 1rem;
+  }
+  #liste-atelier {
+    padding: 2rem 1.5rem 4rem;
+    gap: 2.5rem 1.5rem;
+  }
+
+  /* Fiche céramique */
+  .en-tête {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 2.5rem 1.5rem 0;
+    gap: 2rem;
+  }
+  .en-tête-texte {
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .en-tête-titre {
+    font-size: clamp(3rem, 11vw, 6rem);
+  }
+  .deroulé,
+  .avis {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .carte-reservation {
+    height: auto;
+    padding: 0 1.5rem 4rem;
+  }
+  .paiement {
+    height: auto;
+  }
+
+  /* Pages commande : colonne visuel au-dessus du formulaire */
+  .commande {
+    flex-direction: column;
+    height: auto;
+  }
+  .visuel {
+    position: relative;
+    width: 100%;
+    min-height: 22rem;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    gap: 1.5rem;
+  }
+  .photo-commande {
+    position: static;
+    height: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .titre-commande {
+    position: static;
+    width: auto;
+    font-size: clamp(3rem, 11vw, 6rem);
+  }
+  .formulaire {
+    max-width: none;
+    width: 100%;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* Confirmation, compte, contact */
+  #confirm-hero {
+    padding: 4rem 1.5rem;
+  }
+  #a-prévoir {
+    padding: 3rem 1.5rem;
+  }
+  #hero-compte,
+  #reservation-compte {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  #salut {
+    font-size: clamp(3.5rem, 12vw, 6.5rem);
+  }
+  #contact-hero {
+    height: auto;
+    padding: 3rem 1.5rem;
+    gap: 0;
+  }
+  #titre-contact-hero {
+    font-size: clamp(3rem, 11vw, 6.25rem);
+  }
+  .contact-mode {
+    padding: 3rem 1.5rem 4rem;
+  }
+  .carte-cadeau-body {
+    padding: 3rem 1.5rem 4rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   ≤ 768px : mobiles / grandes phablettes
+   Tout passe en une seule colonne
+   ------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+  /* Hero */
+  .hero {
+    padding: 11rem 1.25rem 3rem;
+    min-height: 0;
+  }
+  #recherche {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .type-recherche {
+    flex: 1 1 100%;
+    padding: 0 0.75rem;
+  }
+  .separateur {
+    display: none;
+  }
+  #btn-recherche {
+    width: 100%;
+  }
+
+  /* Titres : tailles réduites */
+  #titre-typo,
+  .titre-deroulé,
+  .avis-titre {
+    font-size: 2.75rem;
+  }
+  #titre-typo2,
+  #txt-offrir1 {
+    font-size: 2.5rem;
+    line-height: 100%;
+  }
+
+  /* Accueil */
+  #bookes {
+    padding: 2.5rem 1.25rem 3rem;
+    gap: 2rem;
+  }
+  #fiche {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .img-cards {
+    height: auto;
+    min-height: 280px;
+    max-width: 100%;
+  }
+  #cat-activité {
+    padding: 3rem 1.25rem;
+  }
+  #list-aperçu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .liste-pos {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.5rem;
+  }
+  .titre-liste {
+    font-size: 1.875rem;
+  }
+  .liste-info {
+    text-align: left;
+  }
+  #aperçu {
+    align-self: center;
+    box-sizing: border-box;
+    width: min(320px, 100%);
+    height: auto;
+  }
+  #img-aperçu {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 420;
+  }
+  #offrir {
+    flex-direction: column;
+    padding: 3rem 1.25rem;
+    gap: 2rem;
+  }
+  #visuel-carte {
+    align-self: stretch;
+  }
+  #carte-cadeau {
+    width: 100%;
+    max-width: 360px;
+    box-sizing: border-box;
+  }
+  #txt-carte2 {
+    font-size: 2rem;
+  }
+  #btn-offrir {
+    flex-wrap: wrap;
+  }
+
+  /* Header + menu */
+  #header,
+  header {
+    padding: 12px 1.25rem;
+    justify-content: center;
+  }
+  #nav_picto {
+    gap: 1rem;
+  }
+  nav,
+  #nav {
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+    padding-left: 0;
+  }
+  .sousNav > li {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .section {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #btn-offre {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #img-Menu {
+    display: flex;
+    height: 12.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+  }
+
+  /* Footer */
+  #footer1 {
+    flex-direction: column;
+    padding: 3rem 1.25rem 1.5rem;
+  }
+
+  /* Page ateliers */
+  #bandeau {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 3rem 1.25rem 2rem;
+  }
+  #titre-bandeau {
+    font-size: clamp(2.75rem, 15vw, 4.5rem);
+  }
+  #filtres {
+    padding: 2rem 1.25rem 0.5rem;
+  }
+  .filtre {
+    height: 44px;
+    padding: 0 16px;
+  }
+  #liste-atelier {
+    padding: 1.5rem 1.25rem 3rem;
+    gap: 2rem;
+  }
+  .cards-atelier {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .photo {
+    height: 240px;
+  }
+  .titre-cards {
+    font-size: 1.625rem;
+  }
+  .prix {
+    font-size: 2.25rem;
+  }
+  .prix-btn {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* Fiche céramique */
+  .en-tête {
+    padding: 2rem 1.25rem 0;
+  }
+  .en-tête-action {
+    flex-wrap: wrap;
+  }
+  .deroulé {
+    padding: 3.5rem 1.25rem 3rem;
+  }
+  .frise {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .carte-reservation {
+    flex-direction: column;
+    padding: 0 1.25rem 3rem;
+  }
+  .prix-details,
+  .paiement {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .prix-reservation {
+    line-height: 1.1;
+  }
+  .paiement {
+    padding: 1.5rem;
+  }
+  .titre-paiement {
+    font-size: 1.75rem;
+  }
+  .avis {
+    padding: 3.5rem 1.25rem 4rem;
+    gap: 2rem;
+  }
+  .avis-titre-note {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: flex-start;
+  }
+  .avis-note {
+    font-size: 2rem;
+    line-height: 120%;
+  }
+  .liste-avis {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .avis-exemple1,
+  .avis-exemple2 {
+    flex: 0 0 auto;
+  }
+
+  /* Pages commande */
+  .visuel {
+    min-height: 0;
+    padding: 1.5rem 1.25rem;
+  }
+  .formulaire {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+  .frise-etapes {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+  .trait {
+    display: none;
+  }
+  #calendrier {
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+  .jour1,
+  .jour2 {
+    flex: 1 0 4.5rem;
+  }
+  #creneaux {
+    flex-wrap: wrap;
+  }
+  #nom-tel {
+    flex-direction: column;
+  }
+  .formulaire input {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  #choix-paiement {
+    flex-direction: column;
+  }
+  .modes-paiement,
+  .modes-paiement2 {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #conditions {
+    flex-wrap: wrap;
+  }
+
+  /* Confirmation paiement */
+  #billet {
+    flex-direction: column;
+    align-self: stretch;
+  }
+  #billet-droit {
+    padding: 1rem 1.5rem;
+    align-self: stretch;
+  }
+  #activité-billet {
+    font-size: 1.5rem;
+  }
+  #titre-confirmation {
+    font-size: 2.75rem;
+  }
+  #mail-confirmation {
+    width: auto;
+    max-width: 100%;
+  }
+  #a-prévoir {
+    flex-direction: column;
+    padding: 3rem 1.25rem;
+    gap: 1.75rem;
+  }
+  #que-faire {
+    flex-wrap: wrap;
+  }
+
+  /* Compte */
+  #hero-compte {
+    padding: 2.5rem 1.25rem 0;
+  }
+  #onglets {
+    flex-wrap: wrap;
+  }
+  #reservation-compte {
+    padding: 2.5rem 1.25rem 4rem;
+  }
+  .a-venir,
+  #passées {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  #recap-a-venir,
+  #passées-recap {
+    flex: 0 0 auto;
+  }
+  .a-venir-atelier {
+    font-size: 1.5rem;
+  }
+
+  /* Contact */
+  #contact-hero {
+    padding: 2.5rem 1.25rem;
+  }
+  #baseline-contact {
+    width: auto;
+    max-width: 100%;
+  }
+  .contact-mode {
+    flex-direction: column;
+    padding: 2.5rem 1.25rem 3.5rem;
+    gap: 1.5rem;
+  }
+  #contact-site,
+  #mode-contact {
+    height: auto;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  #nom-email {
+    flex-direction: column;
+  }
+  .input-contact {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Carte cadeau */
+  .carte-cadeau-body {
+    padding: 2.5rem 1.25rem 3.5rem;
+  }
+  #fiche-carte-cadeau {
+    width: 100%;
+    max-width: 40rem;
+    box-sizing: border-box;
+    padding: 2.5rem 1.25rem;
+  }
+  #btn-carte-cadeau {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------------
+   ≤ 480px : petits téléphones
+   ------------------------------------------------------------ */
+
+@media (max-width: 480px) {
+  #titre-typo,
+  .titre-deroulé,
+  .avis-titre,
+  #titre-confirmation {
+    font-size: 2.25rem;
+  }
+  #titre-typo2,
+  #txt-offrir1 {
+    font-size: 2rem;
+  }
+  .titre-liste {
+    font-size: 1.5rem;
+  }
+  #baseline-hero,
+  #baseline-contact,
+  #mail-confirmation {
+    font-size: 1.0625rem;
+  }
+  .photo {
+    height: 200px;
+  }
+  .prix {
+    font-size: 2rem;
+  }
+  .btn,
+  .en-tête-reservation,
+  .en-tête-fav,
+  #btn-offre {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .en-tête-action > * {
+    flex: 1 1 100%;
+  }
+  .reservation,
+  #offrir-carte,
+  #teams {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #btn-offrir > * {
+    flex: 1 1 100%;
+  }
+  .action1,
+  .action,
+  .passées-action,
+  .passées-action2 {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #recap-btn,
+  #reservation-btn {
+    padding: 0 1rem;
+  }
+  #que-faire > *,
+  #btn-carte-cadeau > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* ============================================================
+   SECTION 29 : RESERVATION + RECAP SUR UN SEUL ÉCRAN (ordinateur, ≥ 1025px)
+   Concerne les pages dont le <body> a la classe "commande"
+   ============================================================ */
+
+@media (min-width: 1025px) {
+  /* 1) La taille du rem dépend de la HAUTEUR de la fenêtre :
+        tout ce qui est en rem (la quasi-totalité des sections 17 à 20)
+        rétrécit ou grandit tout seul selon l'écran */
+  html:has(body.commande) {
+    font-size: clamp(9px, 1.75vh, 16px);
+  }
+
+  /* 2) La page prend toute la fenêtre (au lieu de 80rem x 60rem fixes) */
+  body.commande {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* 3) Colonne visuel : la photo et le titre se placent dans la colonne */
+  .visuel {
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-commande img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  /* 4) Colonne formulaire : plus compacte, centrée verticalement */
+  body.commande .formulaire {
+    max-width: 40rem;
+    padding: 1.5rem 2.5rem;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  body.commande .formulaire > * {
+    flex-shrink: 0;
+  }
+  .formulaire > svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* 5) Supprime les marges par défaut du navigateur (h2, h3, p),
+        qui ajoutaient beaucoup de hauteur */
+  .form-cat,
+  .titre-form,
+  #garantie,
+  .type-etapes,
+  .nb-etape p,
+  .heure,
+  #nbpersonnes,
+  #recap-rdv,
+  .modes-paiement p,
+  .modes-paiement2 p {
+    margin: 0;
+  }
+  .joure,
+  .joure2 {
+    margin-top: 0;
+  }
+  .date,
+  .date2 {
+    margin-bottom: 0;
+  }
+  .form-cat {
+    font-size: 0.9rem;
+  }
+  .titre-form {
+    font-size: 1.375rem;
+  }
+  #garantie {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  /* 6) Éléments plus compacts */
+  .jour1,
+  .jour2 {
+    height: 3.25rem;
+  }
+  .creneau1,
+  .creneau2 {
+    height: 2.5rem;
+  }
+  #compteurs-participants {
+    height: 3rem;
+  }
+  .modif {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  #reservation-btn,
+  #recap-btn {
+    height: 3.25rem;
+  }
+  #ticket {
+    padding: 1rem 1.25rem;
+    gap: 0.4rem;
+  }
+  .modes-paiement,
+  .modes-paiement2 {
+    padding: 0.75rem 1rem;
+  }
+
+  /* 7) Champs du formulaire de réservation */
+  .formulaire label,
+  .formulaire input {
+    font-size: 0.875rem;
+  }
+  #nom-tel > div {
+    flex: 1 1 0;
+  }
+  #nom-tel br {
+    display: none;
+  }
+  #nom-tel label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  #nom-tel input,
+  #e-mail {
+    box-sizing: border-box;
+    width: 100%;
+    height: 2.25rem;
+  }
+}
+
+/* ============================================================
+   SECTION 30 : MENU BURGER (téléphone)
+   À garder APRÈS les @media de la section 28, pour que ces règles passent après celles de 1024 px et 768 px.
+   Fonctionne avec <header> (toutes les pages) et <div id="header"> (accueil). Voir burger.js
+   ============================================================ */
+
+/* Sur ordinateur et tablette : le burger et la flèche n'existent pas */
+
+#burger,
+.sous-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* --- Header : logo à gauche, langue + compte + burger à droite --- */
+  #header,
+  header {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  #nav_picto {
+    margin-left: auto;
+    gap: 0.75rem;
+  }
+
+  /* --- Bouton burger : 3 traits qui deviennent une croix --- */
+  #burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  #burger:focus-visible,
+  .sous-toggle:focus-visible {
+    outline: 2px solid var(--beige-principal);
+    outline-offset: 2px;
+  }
+  #burger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--beige-principal);
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+  .menu-ouvert #burger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-ouvert #burger span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-ouvert #burger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* --- Panneau du menu : caché, puis déplié sous le header --- */
+  #header > nav,
+  header > nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.25rem 1.25rem 1.5rem;
+    background-color: var(--vert-principal);
+    border-top: 1px solid var(--beige-principal);
+  }
+  #header.menu-ouvert > nav,
+  header.menu-ouvert > nav {
+    display: flex;
+  }
+  #nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+    padding: 0;
+  }
+  #nav > li {
+    border-bottom: 1px solid rgba(255, 227, 189, 0.25);
+  }
+  #nav > li > a {
+    display: block;
+    padding: 0.9rem 0;
+    font-size: 1.125rem;
+  }
+
+  /* --- « Ateliers » : lien + flèche, puis sous-menu en accordéon --- */
+  #Ateliers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0; /* annule le « pont » du survol sur ordinateur */
+    padding: 0;
+  }
+  #Ateliers > a {
+    flex: 1;
+  }
+  .sous-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--beige-principal);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .sous-toggle::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translate(-2px, -2px);
+    transition: transform 0.2s ease;
+  }
+  #Ateliers.ouvert .sous-toggle::before {
+    transform: rotate(-135deg) translate(-2px, -2px);
+  }
+
+  .sousNav {
+    display: none; /* pas d'ouverture au survol sur téléphone */
+    position: static;
+    flex-basis: 100%;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0.25rem 0 1rem;
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+    border-top: none;
+    background: none;
+  }
+  #Ateliers.ouvert > .sousNav {
+    display: block;
+  }
+  .sousNav::before {
+    display: none;
+  }
+  .sousNav > li {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .section {
+    padding-left: 1rem;
+    gap: 6px;
+  }
+  .Nom-Section {
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+  .sous-section {
+    font-size: 1rem;
+  }
+  #fondImg {
+    display: none; /* l'image du bloc « offrir » est masquée pour garder un menu court */
+  }
+  #offre {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   SECTION 31 : MAQUETTE TÉLÉPHONE (≤ 768px)
+   À garder TOUT À LA FIN du fichier : ces règles reprennent la maquette mobile (accueil, ateliers,
+   menu, fiche activité) et écrasent les règles responsive plus haut. Les éléments ajoutés pour le
+   mobile (badge, puces, prix, flèche retour…) sont cachés par défaut juste ici.
+   ============================================================ */
+
+.badge,
+.ph-mobile,
+.en-tête-tags,
+.en-tête-prix,
+#retour,
+.nav-extra {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --hh: 68px; /* hauteur du header téléphone */
+  }
+
+  /* ---------- HEADER ---------- */
+  #header,
+  header {
+    box-sizing: border-box;
+    min-height: var(--hh);
+    padding: 12px 1.25rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #nav_picto {
+    display: none; /* langue + compte passent dans le menu */
+  }
+  #header #logo {
+    width: 60px;
+    height: auto;
+  }
+  header #logo {
+    display: none; /* pages intérieures : la flèche retour remplace le logo */
+  }
+  #retour {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  #retour svg {
+    display: block;
+  }
+
+  /* ---------- MENU (panneau plein écran sous le header) ---------- */
+  #header > nav,
+  header > nav {
+    height: calc(100vh - var(--hh));
+    height: calc(100dvh - var(--hh));
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 0.5rem 1.25rem 2rem;
+    border-top: none;
+  }
+  #nav {
+    margin: 0;
+  }
+  #nav > li {
+    border-bottom: none;
+  }
+  #nav > li > a {
+    padding: 0.7rem 0;
+    font-family: "DM Sans";
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  /* « Ateliers » : le lien reste dans la liste, les sections passent dessous */
+  #Ateliers {
+    display: contents;
+  }
+  .sous-toggle {
+    display: none;
+  }
+  .nav-extra {
+    display: flex;
+    order: 4;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.5rem 0 1rem;
+  }
+  .nav-langue,
+  .nav-compte {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--beige-principal);
+    font-family: "DM Sans";
+    font-size: 0.8125rem;
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0.75;
+    cursor: pointer;
+  }
+  #Ateliers > .sousNav {
+    display: block;
+    order: 5;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid rgba(255, 227, 189, 0.3);
+  }
+  .sousNav > li {
+    gap: 1.25rem;
+  }
+  .section {
+    padding-left: 0;
+    gap: 2px;
+    border-left: none;
+  }
+  .Nom-Section,
+  .sous-section,
+  #btn-offre {
+    font-family: "DM Sans";
+  }
+  .Nom-Section {
+    margin-bottom: 0.25rem;
+    font-size: 1.375rem;
+  }
+  .sous-section {
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+  #offre {
+    margin-top: 0.5rem;
+  }
+  #btn-offre {
+    height: 48px;
+    font-size: 0.8125rem;
+  }
+
+  /* ---------- ACCUEIL : HERO ---------- */
+  .hero {
+    padding: 5.5rem 1.25rem 2rem;
+    gap: 0;
+  }
+  #contenue_hero {
+    gap: 1.25rem;
+  }
+  #baseline-hero {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 150%;
+  }
+  #recherche {
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 6px;
+    border: none;
+    border-radius: 4px;
+    background: var(--beige-blanc-casse);
+  }
+  .type-recherche {
+    position: relative;
+    flex: 1 1 auto;
+    height: 44px;
+    padding: 0 0.5rem;
+  }
+  .type-recherche ~ .type-recherche,
+  .separateur {
+    display: none; /* sur téléphone : seulement le choix de l'activité */
+  }
+  .champ-recherche {
+    color: var(--vert-principal);
+    font-size: 0.9375rem;
+  }
+  select.champ-recherche {
+    background-image: none;
+  }
+  #btn-recherche {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 2px;
+    font-size: 0; /* le texte reste pour les lecteurs d'écran, on affiche une loupe */
+    background: var(--rose-principal)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Ccircle cx='9' cy='9' r='5.5' stroke='%23f7eedf' stroke-width='1.6'/%3E%3Cpath d='M13.2 13.2L17 17' stroke='%23f7eedf' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      no-repeat center / 20px;
+  }
+  @supports selector(:has(*)) {
+    .ph-mobile {
+      display: block;
+      position: absolute;
+      left: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--vert-texte-secondaire);
+      font-family: "DM Sans";
+      font-size: 0.9375rem;
+      pointer-events: none;
+    }
+    .type-recherche:has(option:checked:not([value=""])) .ph-mobile {
+      display: none;
+    }
+    select.champ-recherche:has(option[value=""]:checked) {
+      color: transparent;
+    }
+  }
+
+  /* ---------- ACCUEIL : LES PLUS BOOKÉS (carrousel) ---------- */
+  #bookes {
+    padding: 2rem 0 2.5rem 1.25rem;
+    gap: 1.25rem;
+  }
+  #titre-typo {
+    font-size: 2.125rem;
+  }
+  #fiche {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding-right: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  #fiche::-webkit-scrollbar,
+  #filtres::-webkit-scrollbar,
+  .liste-avis::-webkit-scrollbar,
+  #en-tête-photo::-webkit-scrollbar {
+    display: none;
+  }
+  #fiche .cards-atelier {
+    flex: 0 0 78%;
+    width: 78%;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+  }
+  #fiche .photo {
+    height: auto;
+    aspect-ratio: 5 / 6;
+  }
+  .photo img,
+  .img-bookes {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .badge {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: 10px;
+    top: 10px;
+    padding: 6px 10px;
+    background: var(--rose-principal);
+    color: var(--beige-blanc-casse);
+    font-family: "DM Sans";
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .fav {
+    width: 36px;
+    height: 36px;
+  }
+  .contenu {
+    padding: 1rem 0.25rem 0.25rem;
+  }
+  .titre-cards {
+    font-size: 1.25rem;
+  }
+  .description {
+    font-size: 0.875rem;
+  }
+  .infos {
+    font-size: 0.8125rem;
+  }
+  .prix-btn {
+    flex-wrap: nowrap;
+    padding-top: 0.75rem;
+  }
+  .prix {
+    font-size: 1.75rem;
+  }
+  .btn {
+    width: auto;
+    height: 40px;
+    padding: 0 1.125rem;
+    font-size: 0.75rem;
+  }
+
+  /* ---------- ACCUEIL : CATÉGORIES ---------- */
+  .cat-activité {
+    padding: 2.5rem 1.25rem 3rem;
+    gap: 1.5rem;
+  }
+  #titre-typo2,
+  #txt-offrir1 {
+    font-size: 1.875rem;
+    text-transform: uppercase;
+  }
+  #list-aperçu {
+    gap: 1.75rem;
+  }
+  #liste {
+    align-self: stretch;
+  }
+  .liste-pos {
+    flex-wrap: nowrap;
+    gap: 1rem;
+    padding: 0 0 0.875rem;
+    margin-bottom: 0.875rem;
+  }
+  .liste-pos:hover {
+    transform: none;
+  }
+  .titre-liste {
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+  .liste-info {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 140%;
+    text-align: right;
+  }
+  #aperçu {
+    box-sizing: border-box;
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+    padding: 0.5rem;
+    transform: rotate(-1.5deg);
+  }
+  #img-aperçu {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* ---------- ACCUEIL : OFFRIR UN ATELIER ---------- */
+  #offrir {
+    padding: 2.5rem 1.25rem 3rem;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  #visuel-carte {
+    padding: 1rem 0;
+    justify-content: flex-start;
+  }
+  #carte-cadeau {
+    width: 82%;
+    height: auto;
+    min-height: 0;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+  #txt-carte2 {
+    font-size: 1.5rem;
+  }
+  #txt-offrir2 br {
+    display: none;
+  }
+  #btn-offrir {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  #btn-offrir > * {
+    flex: none;
+    width: 100%;
+    height: 52px;
+    box-sizing: border-box;
+  }
+  #offrir-carte {
+    background: var(--vert-principal);
+    color: var(--beige-principal);
+  }
+
+  /* ---------- FOOTER ---------- */
+  #footer1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1rem;
+    padding: 2rem 1.25rem 1rem;
+  }
+  #footer1 #logo {
+    grid-column: 1 / -1;
+    width: 64px;
+    height: auto;
+  }
+  #footer1 ul {
+    margin: 0;
+    padding: 0;
+  }
+  #footer1 ul:nth-of-type(4) {
+    grid-column: 1 / -1;
+  }
+  .titre-footer,
+  .prop-footer {
+    font-size: 0.8125rem;
+    line-height: 160%;
+  }
+  #footer2 {
+    padding: 0 1.25rem 1.5rem;
+  }
+  #copyright {
+    font-size: 0.6875rem;
+  }
+
+  /* ---------- PAGE ATELIERS ---------- */
+  #bandeau {
+    min-height: 0;
+    padding: 1.25rem 1.25rem 1.75rem;
+    gap: 1rem;
+  }
+  #aperçu-img {
+    display: none;
+  }
+  #titre-bandeau {
+    margin: 0 0 1rem;
+    font-size: 3.25rem;
+  }
+  #p-bandeau {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 150%;
+  }
+  #p-bandeau br {
+    display: none;
+  }
+  #filtres {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 1.25rem 1.25rem 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filtre {
+    flex: 0 0 auto;
+    height: 38px;
+    padding: 0 1rem;
+    font-size: 0.8125rem;
+  }
+  #recap-recherche,
+  #aucun-resultat {
+    padding: 0.5rem 1.25rem 0;
+  }
+  #liste-atelier {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+    padding: 0.5rem 1.25rem 2rem;
+    opacity: 1;
+  }
+  #liste-atelier .cards-atelier {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+  #liste-atelier .photo {
+    flex: 0 0 96px;
+    align-self: auto;
+    width: 96px;
+    height: 96px;
+  }
+  #liste-atelier .fav,
+  #liste-atelier .description {
+    display: none;
+  }
+  #liste-atelier .contenu {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+  #liste-atelier .titre-cards {
+    font-size: 0.9375rem;
+    line-height: 120%;
+  }
+  #liste-atelier .infos {
+    font-size: 0.75rem;
+    line-height: 140%;
+  }
+  #liste-atelier .prix-btn {
+    padding-top: 0.5rem;
+  }
+  #liste-atelier .prix {
+    font-size: 1rem;
+  }
+  #liste-atelier .btn {
+    height: 32px;
+    padding: 0 0.875rem;
+    font-size: 0.6875rem;
+  }
+
+  /* ---------- FICHE ACTIVITÉ ---------- */
+  .en-tête {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 0.5rem 1.25rem 0;
+  }
+  #en-tête-photo {
+    order: 1;
+    flex: none;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  #en-tête-photo2 {
+    display: contents;
+  }
+  .en-tête-fondImg,
+  .en-tête-fondImg2 {
+    flex: 0 0 92%;
+    align-self: auto;
+    box-sizing: border-box;
+    padding: 0.375rem;
+    scroll-snap-align: start;
+  }
+  .img-fiche,
+  .img-fiche2 {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .en-tête-texte {
+    order: 2;
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .en-tête-titre,
+  .titre-deroulé,
+  .avis-titre {
+    font-family: partiel;
+  }
+  .titre-rose {
+    font-size: inherit; /* le mot rose suit la taille du titre (6,25rem sur ordinateur) */
+  }
+  .en-tête-titre {
+    margin: 0 0 0.75rem;
+    font-size: 3rem;
+  }
+  .en-tête-atelier {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    line-height: 150%;
+  }
+  .en-tête-atelier br {
+    display: none;
+  }
+  .en-tête-note {
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+  }
+  .en-tête-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+  .en-tête-tags li {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgba(255, 227, 189, 0.35);
+    background: rgba(255, 227, 189, 0.08);
+    color: var(--beige-principal);
+    font-family: "DM Sans";
+    font-size: 0.75rem;
+  }
+  .en-tête-action {
+    flex-wrap: nowrap;
+    align-self: stretch;
+    gap: 0.75rem;
+    margin: 0 -1.25rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--beige-blanc-casse);
+  }
+  .en-tête-action > * {
+    flex: 0 0 auto;
+  }
+  .en-tête-prix {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    color: var(--vert-texte-secondaire);
+    font-family: "DM Sans";
+    font-size: 0.625rem;
+    line-height: 120%;
+  }
+  .en-tête-prix strong {
+    color: var(--rose-prix);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 120%;
+  }
+  .en-tête-reservation {
+    flex: 1 1 auto;
+    width: auto;
+    height: 44px;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .en-tête-fav {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-color: var(--rose-principal);
+    background: transparent;
+    color: var(--rose-principal);
+    font-size: 0; /* on garde seulement le cœur */
+  }
+  .en-tête-fav::before {
+    content: "♡";
+    font-size: 1.25rem;
+  }
+
+  /* déroulé : la liste des 4 étapes sans grand titre */
+  .deroulé {
+    padding: 1.5rem 1.25rem 1rem;
+    gap: 0;
+  }
+  .titre-deroulé {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .frise {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .frise ul {
+    margin: 0;
+    padding: 0;
+  }
+  .titre-frise {
+    color: var(--vert-principal);
+    font-size: 1rem;
+  }
+  .titre-frise::first-letter {
+    color: var(--rose-principal);
+  }
+  .info-frise {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 150%;
+  }
+
+  .carte-reservation {
+    flex-direction: column;
+    gap: 1rem;
+    height: auto;
+    padding: 0.5rem 1.25rem 2rem;
+  }
+  .prix-details {
+    flex: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.25rem;
+  }
+  .prix-reservation {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .reservation-info {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+  }
+  .gras {
+    font-size: 0.875rem;
+  }
+  .paiement {
+    flex: none;
+    width: 100%;
+    height: auto;
+    padding: 1.5rem;
+    gap: 0.75rem;
+  }
+  .titre-paiement {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .info-paiement {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 150%;
+  }
+  .paiement .reservation {
+    display: none; /* le bouton « Réserver » est déjà en haut de la fiche */
+  }
+
+  /* avis : carrousel horizontal */
+  .avis {
+    padding: 2rem 0 2.5rem 1.25rem;
+    gap: 1.25rem;
+  }
+  .avis-titre-note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .avis-titre {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  .avis-note {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 140%;
+  }
+  .liste-avis {
+    flex-direction: row;
+    align-self: stretch;
+    gap: 0.75rem;
+    padding: 0.5rem 1.25rem 0.5rem 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .avis-exemple1,
+  .avis-exemple2 {
+    flex: 0 0 78%;
+    box-sizing: border-box;
+    padding: 1.25rem;
+    transform: none;
+    scroll-snap-align: start;
+  }
+  .avis-client1,
+  .avis-client2 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 150%;
+  }
+  .avis-client1 br,
+  .avis-client2 br {
+    display: none;
+  }
+  .etoiles1,
+  .etoiles2,
+  .client-date1,
+  .client-date2 {
+    margin: 0;
+  }
+}
