@@ -1920,7 +1920,7 @@ select.champ-recherche {
   justify-content: center;
   align-items: center;
   border: 1px solid var(--rose-principal);
-  background: var(--invisible);
+  background: var(--rose-principal);
 }
 .nb-etape1 {
   display: flex;
@@ -1929,7 +1929,7 @@ select.champ-recherche {
   justify-content: center;
   align-items: center;
   border: 1px solid var(--rose-principal);
-  background: var(--rose-principal);
+  background: var(--invisible);
 }
 
 .numero {
