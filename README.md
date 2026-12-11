@@ -1,1 +1,1 @@
-# Kr-a-Nova
+# Kréa-Nova
